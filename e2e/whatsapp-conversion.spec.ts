@@ -173,11 +173,84 @@ test('detail produk, link toko, 404 slug tidak dikenal, dan redirect URL lama', 
   await expect(page.getByRole('heading', { name: 'Mesin Cuci Samsung 8 Kg' })).toBeVisible();
 });
 
-test('tidak memuat vendor analytics eksternal pada halaman konversi', async ({ page }) => {
-  const requests: string[] = [];
-  page.on('request', (request) => requests.push(request.url()));
-  for (const path of ['/produk', '/produk/mesin-cuci-lg-8-kg', '/paket-usaha', '/estimasi-modal']) await page.goto(path);
-  expect(requests.filter((url) => /googletagmanager|google-analytics|segment\.io|posthog|mixpanel|amplitude/i.test(url))).toEqual([]);
+test('klik CTA WhatsApp mengirim event lead GA4 tepat sekali tanpa menghitung link tak bertag', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  await page.route('https://www.googletagmanager.com/gtag/js**', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/javascript',
+    body: '',
+  }));
+
+  await page.goto('/paket-usaha');
+  const whatsappLink = page.getByRole('link', { name: /Tanya detail paket/i }).first();
+  const draft = verifyWhatsAppDraft(await whatsappLink.getAttribute('href'), 'paket');
+  const popupPromise = page.waitForEvent('popup');
+  await whatsappLink.click();
+  const popup = await popupPromise;
+  await popup.close();
+
+  const events = await page.evaluate(() => {
+    const dataLayer = (window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? [];
+    return dataLayer
+      .map((entry) => Array.from(entry))
+      .filter((entry) => entry[0] === 'event')
+      .map(([command, name, params]) => ({ name, params: params as Record<string, unknown> }));
+  });
+
+  const analyticsState = await page.evaluate(() => ({
+    gtag: typeof (window as unknown as { gtag?: unknown }).gtag,
+    dataLayer: ((window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? []).map((entry) => Array.from(entry)),
+    scriptPresent: Boolean(document.querySelector('#google-analytics')),
+  }));
+  expect(pageErrors, JSON.stringify(analyticsState)).toEqual([]);
+  expect(events.map((event) => event.name), JSON.stringify(analyticsState)).toEqual(['generate_lead', 'whatsapp_lead_click']);
+  expect(events.map((event) => event.params.ref_code)).toEqual([
+    expect.stringMatching(/^PKT-CARD-/),
+    expect.stringMatching(/^PKT-CARD-/),
+  ]);
+  expect(events.every(({ params }) => !('link_url' in params) && !('page_location' in params) && !('value' in params))).toBe(true);
+  expect(draft).toMatch(/\[Ref: PKT-CARD-/);
+
+  await page.evaluate(() => {
+    document.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+    const untaggedLink = document.createElement('a');
+    untaggedLink.href = 'https://wa.me/6289504444471';
+    untaggedLink.target = '_blank';
+    untaggedLink.textContent = 'Unt tagged WhatsApp link';
+    document.body.append(untaggedLink);
+  });
+  await page.getByRole('link', { name: 'Unt tagged WhatsApp link' }).click();
+
+  const finalEvents = await page.evaluate(() => {
+    const dataLayer = (window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? [];
+    return dataLayer.map((entry) => Array.from(entry)).filter((entry) => entry[0] === 'event');
+  });
+  expect(finalEvents).toHaveLength(2);
+
+  await page.evaluate(() => {
+    document.addEventListener('click', (event) => event.preventDefault(), { capture: true, once: true });
+    const sensitiveLink = document.createElement('a');
+    const message = 'Nama: Contoh Pengguna\nNomor WhatsApp: 081234567890\nEmail: contoh@example.com\n[Ref: TEST-PII]';
+    sensitiveLink.href = `https://wa.me/6289504444471?text=${encodeURIComponent(message)}`;
+    sensitiveLink.target = '_blank';
+    sensitiveLink.textContent = 'Tagged WhatsApp test link';
+    document.body.append(sensitiveLink);
+  });
+  await page.getByRole('link', { name: 'Tagged WhatsApp test link' }).click();
+
+  const safeEvents = await page.evaluate(() => {
+    const dataLayer = (window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? [];
+    return dataLayer
+      .map((entry) => Array.from(entry))
+      .filter((entry) => entry[0] === 'event')
+      .map((entry) => ({ name: entry[1], params: entry[2] as Record<string, unknown> }));
+  });
+  const sensitiveEvents = safeEvents.slice(2);
+  expect(sensitiveEvents.map((event) => event.name)).toEqual(['generate_lead', 'whatsapp_lead_click']);
+  expect(sensitiveEvents.every(({ params }) => !('link_url' in params) && !('page_location' in params) && !('value' in params))).toBe(true);
+  expect(JSON.stringify(sensitiveEvents)).not.toContain('contoh@example.com');
+  expect(JSON.stringify(sensitiveEvents)).not.toContain('081234567890');
 });
 
 test('jam layanan punya sumber, cakupan garansi dan pengiriman tidak diklaim universal', async ({ page }) => {

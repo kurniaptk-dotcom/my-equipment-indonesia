@@ -13,8 +13,9 @@ Sistem pelacakan lead website My Equipment Indonesia menggunakan pendekatan **Du
 
 2. **Layer 2: Real-time Event Tracking GA4 (`generate_lead` & `whatsapp_lead_click`)**  
    Script global di `src/app/layout.tsx` secara otomatis mengekstrak kode `[Ref: ...]` saat tombol diklik dan menembakkan event konversi ke Google Analytics 4:
-   - Event GA4 Standard: `generate_lead` (dengan `currency: IDR` dan estimasi nilai transaksi rata-rata Rp 16.500.000).
-   - Event GA4 Custom: `whatsapp_lead_click` (dengan dimensi `event_label`, `ref_code`, `link_url`, dan `page_location`).
+   - Event rekomendasi GA4: `generate_lead`, ditujukan sebagai satu-satunya key event untuk klik CTA WhatsApp.
+   - Event analisis CTA: `whatsapp_lead_click`, untuk membandingkan tombol dan sumber klik; jangan tandai juga sebagai key event agar satu klik tidak dihitung dua kali.
+   - Kedua event menyertakan kode referensi dan metadata halaman/tombol. URL WhatsApp, isi pesan, data formulir, dan nilai uang tidak dikirim ke GA4. Klik CTA mengukur niat memulai chat, bukan chat terkirim atau penjualan.
 
 ---
 

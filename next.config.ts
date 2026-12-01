@@ -7,15 +7,21 @@ const publicMediaPattern = publicMedia ? {
   ...(publicMedia.port ? { port: publicMedia.port } : {}),
   pathname: `${publicMedia.pathname.replace(/\/$/, '')}/**`,
 } : null;
+const isStaticExport = process.env.STATIC_EXPORT === '1';
 const nextConfig: NextConfig = {
-  distDir: process.env.NEXT_DIST_DIR || '.next',
+  ...(isStaticExport ? { output: 'export', trailingSlash: true } : { distDir: process.env.NEXT_DIST_DIR || '.next' }),
   poweredByHeader: false,
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    qualities: [75, 82],
-    remotePatterns: publicMediaPattern ? [publicMediaPattern] : [],
-  },
-  async redirects() { return [
+  images: isStaticExport
+    ? { unoptimized: true }
+    : {
+        formats: ['image/avif', 'image/webp'],
+        qualities: [75, 82],
+        remotePatterns: publicMediaPattern ? [publicMediaPattern] : [],
+      },
+  ...(isStaticExport
+    ? {}
+    : {
+        async redirects() { return [
     // Purge legacy AMP and author spam indexing from old WordPress
     { source: '/amp/:path*', destination: '/not-found', permanent: false },
     { source: '/author/:path*', destination: '/tentang-kami', permanent: true },
@@ -73,5 +79,6 @@ const nextConfig: NextConfig = {
       { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] },
     ];
   },
+      }),
 };
 export default nextConfig;

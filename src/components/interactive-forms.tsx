@@ -338,15 +338,6 @@ export function EstimateForm({ products, whatsapp }: { products: Product[]; what
                   href={waLink(message, whatsapp, 'ESTIMATOR-CART-MODAL')}
                   target="_blank"
                   rel="noreferrer"
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && (window as unknown as { gtag?: Function }).gtag) {
-                      (window as unknown as { gtag: Function }).gtag('event', 'whatsapp_lead_click', {
-                        event_category: 'conversion',
-                        event_label: `estimator_${userCity}_${grandTotal}`,
-                        value: grandTotal,
-                      });
-                    }
-                  }}
                   style={{
                     backgroundColor: '#15803d',
                     color: '#ffffff',

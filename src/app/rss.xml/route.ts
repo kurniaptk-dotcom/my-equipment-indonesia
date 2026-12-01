@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getArticles } from '@/lib/content';
 import { getSiteUrl } from '@/lib/site-url';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 function escapeXml(unsafe: string) {
   return unsafe.replace(/[<>&'"]/g, (c) => {

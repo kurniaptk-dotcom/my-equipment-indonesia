@@ -1,18 +1,52 @@
 export const storeUrl = 'https://produk.myequipmentindonesia.com/';
 export const waNumber = '6289504444471';
+const waPageFromRef = (refCode: string): string => {
+  const ref = refCode.toUpperCase();
+  if (ref.startsWith('WEB-HOME') || ref.startsWith('HOME-')) return 'Beranda';
+  if (ref.startsWith('PROD-')) return 'Detail produk';
+  if (ref.startsWith('CATALOG-')) return 'Katalog produk';
+  if (ref.startsWith('PKT-') || ref.startsWith('MATRIX-') || ref.startsWith('TIER-') || ref.startsWith('GUIDE-')) return 'Paket usaha';
+  if (ref.startsWith('GRID-') || ref.startsWith('REGIONAL-') || ref.startsWith('EXPANSION-')) return 'Cakupan wilayah';
+  if (ref.startsWith('PROMO-')) return 'Promo';
+  if (ref.startsWith('QUIZ-')) return 'Rekomendasi paket';
+  if (ref.startsWith('MAP-')) return 'Peta cakupan wilayah';
+  if (ref.startsWith('INSPIRASI-') || ref.startsWith('PORTFOLIO-')) return 'Portfolio';
+  if (ref.startsWith('FAQ-')) return 'FAQ';
+  if (ref.startsWith('CALC-') || ref.startsWith('ESTIMATOR-')) return 'Kalkulator modal';
+  if (ref.startsWith('PROPOSAL-')) return 'Proposal usaha';
+  if (ref.startsWith('GARANSI-') || ref.startsWith('FORM-SERVICE')) return 'Garansi dan servis';
+  if (ref.startsWith('KONSULTASI-') || ref.startsWith('FORM-CONSULTATION')) return 'Konsultasi';
+  if (ref.startsWith('LAYANAN-')) return 'Layanan';
+  if (ref.startsWith('IG-BIO')) return 'Instagram / Bio';
+  if (ref.startsWith('IG-STORY')) return 'Instagram / Story';
+  if (ref.startsWith('IG-ADS')) return 'Instagram / Iklan';
+  if (ref.startsWith('FLOAT-')) return 'Widget WhatsApp';
+  if (ref.startsWith('MOBILE-')) return 'Aksi cepat mobile';
+  if (ref.startsWith('NAV-')) return 'Navigasi';
+  if (ref.startsWith('FOOTER-')) return 'Footer';
+  return 'Website';
+};
+
 export const waLink = (
   message = 'Halo My Equipment, saya ingin konsultasi usaha laundry.',
   number = waNumber,
-  refCode = 'WEB-GENERAL'
+  refCode = 'WEB-GENERAL',
+  source = refCode.toUpperCase().startsWith('IG-') ? 'Instagram' : 'Website'
 ) => {
   const cleanNumber = number.replace(/\D/g, '');
   let fullMessage = message.trim();
   const effectiveRef = refCode || 'WEB-GENERAL';
   if (!fullMessage.includes('[Ref:')) {
-    fullMessage += `\n\n[Ref: ${effectiveRef}]`;
+    fullMessage += `\n\n[Sumber: ${source}]\n[Halaman: ${waPageFromRef(effectiveRef)}]\n[Tombol: ${effectiveRef}]\n[Ref: ${effectiveRef}]`;
   }
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(fullMessage)}`;
 };
+
+export const instagramWaLink = (
+  placement: 'BIO' | 'STORY' | 'ADS',
+  message = 'Halo My Equipment, saya ingin konsultasi usaha laundry.',
+  number = waNumber
+) => waLink(message, number, `IG-${placement}`, 'Instagram');
 
 export type Category = { slug: string; title: string; icon: string; desc: string };
 export const categories: Category[] = [

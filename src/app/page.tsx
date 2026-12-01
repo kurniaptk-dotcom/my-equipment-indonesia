@@ -1,15 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { storeUrl, waLink } from '@/data/catalog';
+import { waLink } from '@/data/catalog';
 import { CategoryIcon } from '@/components/category-icon';
-import { YoutubePlayer } from '@/components/youtube-player';
-import { InteractiveRegionalMap } from '@/components/interactive-regional-map';
 import { HomePackageSwitcher } from '@/components/home-package-switcher';
 import { HomeKeyFacts } from '@/components/home-key-facts';
 import { BrandTrustStrip } from '@/components/brand-trust-strip';
-import { featuredVideos } from '@/data/featured-videos';
 import { getArticles, getCategories, getPackages, getPortfolio, getProducts, getContactSettings, getFaqs } from '@/lib/content';
-import { getSiteUrl } from '@/lib/site-url';
 import { createPageMetadata } from '@/lib/page-metadata';
 
 export async function generateMetadata() {
@@ -38,7 +34,6 @@ export default async function Home() {
   const latestArticles = articles.slice(0, 3);
   const consultationHref = waLink('Halo My Equipment, saya ingin konsultasi usaha laundry. Mohon bantu saya memilih paket yang sesuai.', contact.whatsapp, 'WEB-HOME-HERO');
   const homeBottomCtaHref = waLink('Halo My Equipment, saya ingin konsultasi usaha laundry. Mohon bantu saya memilih paket yang sesuai.', contact.whatsapp, 'WEB-HOME-BOTTOM-CTA');
-  const siteUrl = getSiteUrl();
 
   const homeFaqSchema = quickFaqs.length > 0 ? {
     '@context': 'https://schema.org',
@@ -158,146 +153,21 @@ export default async function Home() {
       <div className="center"><Link className="button button-outline" href="/produk" aria-label="Jelajahi Katalog Mesin dan Perlengkapan Laundry">Jelajahi Katalog Mesin <span aria-hidden="true">→</span></Link> <Link className="text-link" href="/estimasi-modal">Simulasi Kalkulator Modal &amp; ROI →</Link></div>
     </section>
 
-    {/* Lead Magnet: Download Proposal Resmi PDF */}
-    <section className="wrap home-lead-magnet-card" data-reveal>
-      <div className="lead-magnet-content">
-        <div className="lead-magnet-copy">
-          <div className="lead-magnet-eyebrow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-              <polyline points="10 9 9 9 8 9" />
-            </svg>
-            <span>DOKUMEN RESMI 2026</span>
-          </div>
-          <h2 className="lead-magnet-title">
-            Butuh Proposal Resmi untuk Pengajuan Modal atau Rekanan?
-          </h2>
-          <p className="lead-magnet-desc">
-            Buka dokumen proposal penawaran paket usaha laundry mandiri My Equipment Indonesia (mencakup rincian mesin heavy duty, estimasi modal, dan jaminan 100% tanpa royalti) dalam format PDF siap cetak.
-          </p>
-        </div>
-        <div className="lead-magnet-actions">
-          <Link
-            href="/paket-usaha/proposal"
-            className="lead-magnet-btn-primary"
-          >
-            <span>Buka Proposal PDF</span>
-            <span aria-hidden="true">↗</span>
-          </Link>
-          <a
-            href={waLink('Halo My Equipment Indonesia, saya ingin meminta file PDF Proposal dan Brosur Resmi Paket Usaha Laundry 2026.', contact.whatsapp, 'WEB-HOME-PROPOSAL-PDF')}
-            target="_blank"
-            rel="noreferrer"
-            className="lead-magnet-btn-wa"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.76-1.84-.2-.49-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.71 4.3 3.8.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29" />
-            </svg>
-            <span>Minta via WhatsApp</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section className="portfolio-home" data-reveal><div className="wrap"><SectionTitle kicker="Portfolio" title="Inspirasi outlet laundry" text="Dokumentasi outlet My Equipment dengan izin publikasi yang tercatat." />{portfolio.length > 0 ? <div className="portfolio-home-grid">{portfolio.slice(0, 3).map((item) => <article className="portfolio-home-item" key={item.id}><Link className="portfolio-home-card" href="/inspirasi"><Image src={item.image} alt={item.name} width={720} height={480} sizes="(max-width: 650px) 90vw, 30vw" /><b>{item.name}</b></Link><Link className="content-whatsapp-link" href={waLink(`Halo My Equipment, saya melihat portfolio ${item.name} dan ingin berdiskusi tentang kebutuhan peralatan atau paket usaha laundry. Sumber: beranda, portfolio outlet ${item.name}.`, contact.whatsapp, `WEB-HOME-PORTFOLIO-${String(item.id).toUpperCase()}`)} target="_blank" rel="noreferrer">Konsultasi Paket Outlet {item.name} <span aria-hidden="true">↗</span></Link></article>)}</div> : <div className="portfolio-home-empty"><b>Portfolio sedang disiapkan</b><p>Foto dan nama outlet akan tampil setelah izin publikasi tercatat.</p></div>}<Link className="text-link" href="/inspirasi">Lihat Galeri Dokumentasi Portfolio Outlet Laundry →</Link></div></section>
 
-    {/* Interactive Regional Coverage Map */}
-    <InteractiveRegionalMap whatsapp={contact.whatsapp} />
-
-    {/* Solusi & Panduan Strategis Bisnis Laundry */}
-    <section className="section wrap home-solutions-hub" data-reveal style={{ paddingTop: '20px', paddingBottom: '30px' }}>
-      <SectionTitle
-        kicker="Pusat Panduan & Solusi"
-        title="Rujukan Praktis & Bimbingan Teknis Usaha Laundry"
-        text="Panduan operasional lapangan, kalkulasi modal, penanganan kimia, hingga solusi pengadaan mesin B2B di Kalimantan."
-      />
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px', marginTop: '24px' }}>
-        {/* Card 1: B2B Sektoral */}
-        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '20px' }}>
-          <span style={{ fontSize: '11px', fontWeight: 800, color: '#075fd4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Pengadaan B2B & Korporasi</span>
-          <h3 style={{ fontSize: '16px', fontWeight: 750, margin: '8px 0 10px', color: '#0f172a' }}>Laundry Hotel, Resort, & Pesantren</h3>
-          <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.6, margin: '0 0 14px' }}>
-            Solusi in-house laundry untuk efisiensi biaya vendor hingga 60%, mesin heavy-duty tahan getaran, dan pemanas gas 150 Watt.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Link href="/artikel/pengadaan-mesin-laundry-hotel-dan-resort-kalbar" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              Solusi Laundry Hotel & Resort Kalbar →
-            </Link>
-            <Link href="/artikel/paket-usaha-laundry-asrama-dan-pesantren-kalbar" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              Pengadaan Laundry Asrama & Pesantren →
-            </Link>
-          </div>
-        </div>
-
-        {/* Card 2: Pemeliharaan & Troubleshooting */}
-        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '20px' }}>
-          <span style={{ fontSize: '11px', fontWeight: 800, color: '#075fd4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Teknis, Servis, & Chemical</span>
-          <h3 style={{ fontSize: '16px', fontWeight: 750, margin: '8px 0 10px', color: '#0f172a' }}>Troubleshooting & Sanitasi Pakaian</h3>
-          <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.6, margin: '0 0 14px' }}>
-            Solusi mandiri mesin pengering gas tidak panas, pengecekan pemantik solenoid, dosis deterjen matic, dan formula anti noda membandel.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Link href="/artikel/penyebab-dryer-gas-tidak-mau-panas-dan-solusi-pemantik-laundry" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              Penyebab Dryer Gas Tidak Panas & Solusinya →
-            </Link>
-            <Link href="/artikel/resep-dosis-chemical-laundry-kiloan-dan-cara-hilangkan-noda-membandel" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              SOP Dosis Chemical & Resep Parfum 30 Hari →
-            </Link>
-          </div>
-        </div>
-
-        {/* Card 3: Otomasi & Finansial Modal */}
-        <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '20px' }}>
-          <span style={{ fontSize: '11px', fontWeight: 800, color: '#075fd4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Otomasi & Simulasi Modal</span>
-          <h3 style={{ fontSize: '16px', fontWeight: 750, margin: '8px 0 10px', color: '#0f172a' }}>Laundromat Koin & Pilihan Modal</h3>
-          <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.6, margin: '0 0 14px' }}>
-            Bisnis laundromat koin self-service berbasis QRIS autopilot tanpa karyawan, serta komparasi modal 15 Juta vs 25 Juta vs 50 Juta.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <Link href="/artikel/panduan-buka-laundromat-koin-qris-autopilot-kalbar" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              Panduan Buka Laundromat Koin & QRIS →
-            </Link>
-            <Link href="/artikel/panduan-memilih-paket-laundry-modal-15-juta-25-juta-50-juta" style={{ fontSize: '12px', fontWeight: 700, color: '#075fd4' }}>
-              Komparasi Modal: 15 Jt vs 25 Jt vs 50 Jt →
-            </Link>
-          </div>
-        </div>
-      </div>
+    <section className="wrap home-coverage-link" aria-label="Cakupan layanan">
+      <div><span className="eyebrow">Jangkauan layanan</span><h2>Melayani usaha laundry di seluruh Kalimantan</h2><p>Temukan informasi paket, instalasi, dan dukungan teknisi untuk kota Anda.</p></div>
+      <Link className="button button-outline" href="/paket-usaha">Lihat cakupan wilayah <span aria-hidden="true">→</span></Link>
     </section>
 
-    <section className="home-editorial section wrap" aria-label="Artikel dan video pilihan My Equipment" data-reveal>
-      <SectionTitle kicker="Cerita My Equipment" title="Artikel, kegiatan, dan video pilihan" text="Ikuti dokumentasi dan konten terbaru dari My Equipment Indonesia." />
+    <section className="home-editorial section wrap" aria-label="Artikel dan panduan My Equipment" data-reveal>
+      <SectionTitle kicker="Cerita My Equipment" title="Artikel dan panduan usaha laundry" text="Panduan praktis dan kabar terbaru untuk membantu Anda merencanakan usaha laundry." />
       {latestArticles.length > 0 && <div className="home-editorial-subsection">
         <div className="home-editorial-subheading"><h3>Artikel & kegiatan terbaru</h3><Link href="/artikel">Lihat Seluruh Panduan &amp; Edukasi Laundry <span aria-hidden="true">→</span></Link></div>
         <div className="home-article-preview-grid">{latestArticles.map((article) => <article className="article-card home-article-preview" key={article.id}><Link href={`/artikel/${article.slug}`} className="article-card-link" aria-label={`Baca panduan lengkap ${article.title}`}>{article.coverImage ? <div className="article-card-image"><Image src={article.coverImage} alt={article.coverAlt} fill sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" /></div> : <div className="article-card-image article-card-placeholder" aria-hidden="true"><span>ME</span></div>}<div className="article-card-copy"><div><span className="article-type">{article.type === 'activity' ? 'Kegiatan' : 'Artikel'}</span>{article.type === 'activity' && article.eventDate && <time dateTime={article.eventDate}>{new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${article.eventDate.slice(0, 10)}T00:00:00Z`))}</time>}</div><h3>{article.title}</h3><p>{article.excerpt}</p><span className="article-read-link">Baca ulasan selengkapnya <span aria-hidden="true">→</span></span></div></Link></article>)}</div>
       </div>}
       {!latestArticles.length && <div className="home-editorial-note"><span className="eyebrow">ARTIKEL & KEGIATAN</span><p>Tulisan dan dokumentasi kegiatan akan muncul di sini setelah diterbitkan melalui CMS.</p><Link href="/artikel">Jelajahi Seluruh Panduan &amp; Artikel Laundry <span aria-hidden="true">→</span></Link></div>}
-      <div className="home-editorial-subsection home-video-preview" aria-labelledby="home-video-heading">
-        <div className="home-editorial-subheading"><div><span className="eyebrow">VIDEO PILIHAN</span><h3 id="home-video-heading">My Equipment Indonesia di YouTube</h3></div><a href="https://www.youtube.com/@myequipmentindonesia" target="_blank" rel="noopener noreferrer">Kunjungi Kanal YouTube @myequipmentindonesia <span aria-hidden="true">↗</span></a></div>
-        <div className="article-video-grid">
-          {featuredVideos.map((video) => (
-            <article className="article-video-card" key={video.url}>
-              <YoutubePlayer url={video.url} title={video.title} />
-              <div>
-                <span className="article-type article-location-tag">
-                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" aria-hidden="true">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
-                  </svg>
-                  <span>{video.location}</span>
-                </span>
-                <h4>{video.title}</h4>
-                <p style={{ fontSize: '0.825rem', color: '#64748b', margin: '0.35rem 0 0 0', lineHeight: 1.45 }}>
-                  {video.desc}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+      <div className="home-youtube-link"><a href="https://www.youtube.com/@myequipmentindonesia" target="_blank" rel="noopener noreferrer">Lihat demonstrasi mesin di kanal YouTube My Equipment <span aria-hidden="true">↗</span></a></div>
       <div className="center home-editorial-all"><Link className="button button-outline" href="/artikel">Buka Seluruh Panduan &amp; Kegiatan Laundry <span aria-hidden="true">→</span></Link></div>
     </section>
 

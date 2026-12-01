@@ -22,7 +22,7 @@ const pages = [
 ];
 const CITY_ALIASES = ['putussibau', 'ngabang', 'nanga-pinoh', 'sukadana', 'balik-papan', 'sepaku', 'penajam', 'palangkaraya', 'pangkalanbun', 'tanjungselor', 'bulungan', 'kota-bontang'];
 
-export const dynamic='force-dynamic';
+export const dynamic = 'force-static';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
   const [products, categories, portfolio, articles]=await Promise.all([getProducts(),getCategories(),getPortfolio(),getArticles()]);

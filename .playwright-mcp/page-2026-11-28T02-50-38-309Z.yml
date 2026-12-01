@@ -1,0 +1,23 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - img "Logo Si Talent" [ref=e5]
+      - generic [ref=e6]:
+        - heading "Mendampingi peserta, merapikan data, menguatkan pelatihan." [level=2] [ref=e7]
+        - paragraph [ref=e8]: Satu platform untuk seluruh lembaga pelatihan — dengan data yang terisolasi aman per lembaga dan laporan terkonsolidasi untuk Admin Pusat.
+      - paragraph [ref=e9]: Sistem Informasi Talenta Pelatihan
+    - generic [ref=e11]:
+      - link "← Kembali ke beranda" [ref=e12] [cursor=pointer]:
+        - /url: /
+      - heading "Selamat datang" [level=1] [ref=e13]
+      - paragraph [ref=e14]: Masuk dengan akun yang terdaftar di Lembaga Pelatihan Anda.
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - text: Email
+          - textbox "Email" [active] [ref=e17]
+        - generic [ref=e18]:
+          - text: Kata sandi
+          - textbox "Kata sandi" [ref=e19]
+        - button "Masuk" [ref=e20] [cursor=pointer]
+        - paragraph [ref=e21]: Belum punya akun? Hubungi Admin Pelatihan atau Admin Pusat untuk didaftarkan.
+  - region "Notifications alt+T"

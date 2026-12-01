@@ -333,17 +333,37 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             document.addEventListener('click', function(e) {
               var target = e.target && e.target.closest ? e.target.closest('a') : null;
               if (target && target.href && (target.href.indexOf('wa.me') !== -1 || target.href.indexOf('whatsapp.com') !== -1)) {
+                try {
+                  var messageUrl = new URL(target.href);
+                  var messageText = messageUrl.searchParams.get('text') || '';
+                  if (messageText.indexOf('[Sumber: Website]') !== -1 && messageText.indexOf('[URL halaman:') === -1) {
+                    messageText += '\\n[URL halaman: ' + window.location.pathname + ']';
+                    messageUrl.searchParams.set('text', messageText);
+                    target.href = messageUrl.toString();
+                  }
+                } catch (err) {}
                 if (typeof gtag === 'function') {
                   var explicitRef = target.getAttribute('data-ref') || target.getAttribute('data-wa-track');
                   var extractedRef = '';
+                  var leadSource = '';
+                  var leadPage = '';
+                  var leadPlacement = '';
                   try {
-                    var decoded = decodeURIComponent(target.href);
-                    var match = decoded.match(/\[Ref:\s*([^\]]+)\]/i);
+                    var decoded = new URL(target.href).searchParams.get('text') || '';
+                    var match = decoded.match(/\\[Ref:\\s*([^\\]]+)\\]/i);
                     if (match && match[1]) {
                       extractedRef = match[1].trim();
                     }
+                    var sourceMatch = decoded.match(/\\[Sumber:\\s*([^\\]]+)\\]/i);
+                    var pageMatch = decoded.match(/\\[Halaman:\\s*([^\\]]+)\\]/i);
+                    var placementMatch = decoded.match(/\\[Tombol:\\s*([^\\]]+)\\]/i);
+                    if (sourceMatch) leadSource = sourceMatch[1].trim();
+                    if (pageMatch) leadPage = pageMatch[1].trim();
+                    if (placementMatch) leadPlacement = placementMatch[1].trim();
                   } catch (err) {}
 
+                  // Social-share links are not lead CTAs; only track tagged links.
+                  if (!explicitRef && !extractedRef) return;
                   var finalRef = explicitRef || extractedRef || (target.innerText ? target.innerText.trim().slice(0, 50) : (target.getAttribute('title') || 'UNTAGGED_LINK'));
 
                   // Standard GA4 Lead Conversion Event
@@ -351,18 +371,20 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     event_category: 'lead',
                     event_label: finalRef,
                     ref_code: finalRef,
-                    value: 16500000,
-                    currency: 'IDR',
-                    link_url: target.href,
-                    page_location: window.location.href
+                    lead_source: leadSource,
+                    lead_page: leadPage,
+                    lead_placement: leadPlacement,
+                    page_path: window.location.pathname
                   });
                   // Custom WhatsApp Lead Event
                   gtag('event', 'whatsapp_lead_click', {
                     event_category: 'conversion',
                     event_label: finalRef,
                     ref_code: finalRef,
-                    link_url: target.href,
-                    page_location: window.location.href
+                    lead_source: leadSource,
+                    lead_page: leadPage,
+                    lead_placement: leadPlacement,
+                    page_path: window.location.pathname
                   });
                 }
               }

@@ -3,6 +3,9 @@ node_modules/
 .next-dev/
 .next-e2e/
 .next-build/
+.next-cpanel/
+.cpanel-stash/
+myequipment-dewaweb-cpanel.zip
 .next-stage2/
 .next-stage3/
 .next-stage4/

@@ -2,14 +2,18 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { waLink } from '@/data/catalog';
+import { products as seedProducts, waLink } from '@/data/catalog';
 import { getContactSettings, getProductBySlug, getProducts, getSeoSettings } from '@/lib/content';
 import { getSiteUrl } from '@/lib/site-url';
 import { WhatsAppStickyBar } from '@/components/whatsapp-sticky-bar';
 
 const money = (amount: number | null) => amount === null ? 'Hubungi toko untuk harga' : `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`;
 type Props = { params: Promise<{ slug: string }> };
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
+
+export async function generateStaticParams() {
+  return seedProducts.map((product) => ({ slug: product.slug }));
+}
 
 const KNOWN_BRANDS = ['Speed Queen', 'Maytag', 'Diamante', 'Mr Spin', 'LG', 'Samsung', 'Beko', 'Electrolux', 'Whirlpool'];
 

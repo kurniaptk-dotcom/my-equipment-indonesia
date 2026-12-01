@@ -7,10 +7,9 @@ import { InstagramProfileCard } from '@/components/instagram-profile-card';
 import { ArticleCatalogView } from '@/components/article-catalog-view';
 import { featuredVideos } from '@/data/featured-videos';
 
-export const dynamic = 'force-dynamic';
-type SearchParams = Promise<{ jenis?: string }>;
+export const dynamic = 'force-static';
 
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   const articles = await getArticles();
   return createPageMetadata({
     title: 'Artikel, Panduan & Edukasi Bisnis Laundry',
@@ -20,8 +19,9 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   });
 }
 
-export default async function ArticlesPage({ searchParams }: { searchParams: SearchParams }) {
-  const [articles, { jenis }] = await Promise.all([getArticles(), searchParams]);
+export default async function ArticlesPage() {
+  const articles = await getArticles();
+  const jenis = undefined;
   const siteUrl = getSiteUrl();
 
   const articlesSchema = {

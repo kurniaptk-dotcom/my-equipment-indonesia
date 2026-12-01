@@ -1,0 +1,159 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e28]:
+    - complementary [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - link [ref=e32] [cursor=pointer]:
+            - /url: /dashboard
+            - img "Si Talent" [ref=e33]
+          - paragraph [ref=e34]: Sistem Manajemen Talenta Pelatihan
+        - generic [ref=e35]:
+          - generic [ref=e36]: Mode Lembaga · Fakultas Ilmu sosial dan ilmu Politik
+          - generic [ref=e42]:
+            - paragraph [ref=e43]: Lihat sebagai lembaga
+            - combobox [ref=e44] [cursor=pointer]:
+              - generic: Fakultas Ilmu sosial dan ilmu Politik
+          - navigation [ref=e47]:
+            - link "Dashboard" [ref=e49] [cursor=pointer]:
+              - /url: /dashboard
+            - generic [ref=e57]:
+              - button "Pelatihan & Peserta" [ref=e58]
+              - generic [ref=e64]:
+                - link "Peserta Pelatihan" [ref=e65] [cursor=pointer]:
+                  - /url: /kader
+                - link "Kelompok & Kelas" [ref=e72] [cursor=pointer]:
+                  - /url: /kelompok
+                - link "Kegiatan & Presensi" [ref=e79] [cursor=pointer]:
+                  - /url: /kegiatan
+                - link "Progres & Evaluasi" [ref=e84] [cursor=pointer]:
+                  - /url: /pembinaan
+                - link "Rapat Internal" [ref=e88] [cursor=pointer]:
+                  - /url: /rapat
+            - button "Pengelolaan & Data" [ref=e94]
+            - button "Administrasi Sistem" [ref=e100]
+            - button "Informasi & Bantuan" [ref=e106]
+        - generic [ref=e111]:
+          - button "Pengingat" [ref=e113]
+          - link [ref=e119] [cursor=pointer]:
+            - /url: /akun
+            - paragraph [ref=e120]: E2E Tester Admin
+            - paragraph [ref=e121]: Admin Pusat
+          - button "Keluar" [ref=e122] [cursor=pointer]
+    - generic [ref=e123]:
+      - generic [ref=e124]: "Fokus: Fakultas Ilmu sosial dan ilmu Politik"
+      - main [ref=e131]:
+        - generic [ref=e143]:
+          - generic [ref=e144]:
+            - heading "Assalamu'alaikum, E2E Tester Admin" [level=1] [ref=e145]
+            - paragraph [ref=e146]: Ringkasan pendampingan peserta Fakultas Ilmu sosial dan ilmu Politik
+          - generic [ref=e147]: Admin Pusat
+        - generic [ref=e149]:
+          - generic [ref=e151]:
+            - generic [ref=e152]:
+              - generic [ref=e153]: Ringkasan pendampingan
+              - heading "Fakultas Ilmu sosial dan ilmu Politik" [level=2] [ref=e157]
+              - paragraph [ref=e158]: 0 catatan presensi terekam dari 0 kegiatan. Pantau konsistensi peserta dan tindak lanjuti yang mulai menurun.
+            - generic [ref=e159]:
+              - generic [ref=e160]:
+                - paragraph [ref=e161]: "0"
+                - paragraph [ref=e162]: Hadir
+              - generic [ref=e163]:
+                - paragraph [ref=e164]: "0"
+                - paragraph [ref=e165]: Izin
+              - generic [ref=e166]:
+                - paragraph [ref=e167]: "0"
+                - paragraph [ref=e168]: Sakit
+              - generic [ref=e169]:
+                - paragraph [ref=e170]: "0"
+                - paragraph [ref=e171]: Alpa
+            - generic [ref=e172]:
+              - link "Input presensi" [ref=e173] [cursor=pointer]:
+                - /url: /kegiatan
+              - link "Kelola kader" [ref=e177] [cursor=pointer]:
+                - /url: /kader
+          - link [ref=e184] [cursor=pointer]:
+            - /url: /kader
+            - generic [ref=e185]:
+              - paragraph [ref=e196]: "0"
+              - paragraph [ref=e197]: Total peserta
+          - link [ref=e199] [cursor=pointer]:
+            - /url: /kader
+            - generic [ref=e200]:
+              - paragraph [ref=e209]: "0"
+              - paragraph [ref=e210]: Peserta aktif
+          - link [ref=e212] [cursor=pointer]:
+            - /url: /kelompok
+            - generic [ref=e213]:
+              - paragraph [ref=e223]: "0"
+              - paragraph [ref=e224]: Total kelompok aktif
+              - paragraph [ref=e225]: dari 0 kelompok pendampingan
+          - link [ref=e227] [cursor=pointer]:
+            - /url: /kader
+            - generic [ref=e228]:
+              - paragraph [ref=e237]: "0"
+              - paragraph [ref=e238]: Belum terbina
+              - paragraph [ref=e239]: kader belum masuk kelompok
+          - link [ref=e241] [cursor=pointer]:
+            - /url: /kegiatan
+            - generic [ref=e242]:
+              - paragraph [ref=e251]: "0"
+              - paragraph [ref=e252]: Kegiatan
+          - link [ref=e254] [cursor=pointer]:
+            - /url: /marhalah
+            - generic [ref=e255]:
+              - paragraph [ref=e264]: "0"
+              - paragraph [ref=e265]: Jenjang aktif
+              - paragraph [ref=e266]: Tahapan pembinaan terdefinisi
+          - link [ref=e268] [cursor=pointer]:
+            - /url: /rapat
+            - generic [ref=e269]:
+              - paragraph [ref=e278]: "0"
+              - paragraph [ref=e279]: Rapat internal
+              - paragraph [ref=e280]: rapat pengelola tercatat
+          - generic [ref=e282]:
+            - paragraph [ref=e283]: 0%
+            - paragraph [ref=e284]: Tingkat kehadiran
+            - link "Kelola presensi" [ref=e285] [cursor=pointer]:
+              - /url: /kegiatan
+          - generic [ref=e290]:
+            - generic [ref=e295]:
+              - paragraph [ref=e296]: 0%
+              - paragraph [ref=e297]: kehadiran
+            - paragraph [ref=e298]: Rata-rata kehadiran seluruh kegiatan
+            - link "Kelola presensi" [ref=e299] [cursor=pointer]:
+              - /url: /kegiatan
+          - generic [ref=e304]:
+            - generic [ref=e305]:
+              - heading "Distribusi jenjang (marhalah)" [level=3] [ref=e306]
+              - link "Atur jenjang" [ref=e307] [cursor=pointer]:
+                - /url: /marhalah
+            - paragraph [ref=e308]: Belum ada data kader.
+          - generic [ref=e310]:
+            - generic [ref=e311]:
+              - heading "Perkembangan kader per angkatan" [level=3] [ref=e312]
+              - paragraph [ref=e313]: Jumlah kader tiap angkatan, dipilah menurut status keaktifan.
+            - paragraph [ref=e314]: Belum ada data kader.
+          - generic [ref=e316]:
+            - generic [ref=e317]:
+              - heading "Kegiatan terkini" [level=3] [ref=e318]
+              - link "Lihat semua" [ref=e319] [cursor=pointer]:
+                - /url: /kegiatan
+            - paragraph [ref=e320]: Belum ada kegiatan terjadwal.
+            - list
+          - generic [ref=e322]:
+            - heading "Langkah cepat" [level=3] [ref=e323]
+            - link "Tambah & kelola data kader" [ref=e324] [cursor=pointer]:
+              - /url: /kader
+            - link "Kelola kelompok, pertemuan & kehadiran anggota" [ref=e334] [cursor=pointer]:
+              - /url: /kelompok
+            - link "Jadwalkan kegiatan & presensi" [ref=e343] [cursor=pointer]:
+              - /url: /kegiatan
+            - link "Atur tahapan & kelompok pendampingan" [ref=e351] [cursor=pointer]:
+              - /url: /marhalah
+            - link "Catat rapat internal pengelola" [ref=e359] [cursor=pointer]:
+              - /url: /rapat
+        - button "Buka chat AI" [ref=e367]
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=e371]:
+        - generic [ref=e375]: Verifikasi berhasil — selamat datang!

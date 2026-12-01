@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/run-next.mjs build",
+    "build:cpanel": "node scripts/build-cpanel.mjs",
     "start": "node scripts/run-next.mjs start",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node scripts/run-e2e.mjs",

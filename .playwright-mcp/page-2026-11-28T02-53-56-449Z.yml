@@ -1,0 +1,376 @@
+- generic [ref=f3e1]:
+  - generic [ref=f3e2]:
+    - complementary [ref=f3e3]:
+      - generic [ref=f3e4]:
+        - generic [ref=f3e5]:
+          - link [ref=f3e6] [cursor=pointer]:
+            - /url: /dashboard
+            - img "Si Talent" [ref=f3e7]
+          - paragraph [ref=f3e8]: Sistem Manajemen Talenta Pelatihan
+        - generic [ref=f3e9]:
+          - generic [ref=f3e10]: Mode Pusat — Pengelola Lembaga Pelatihan
+          - generic [ref=f3e16]:
+            - paragraph [ref=f3e17]: Lihat sebagai lembaga
+            - combobox [active] [ref=f3e18] [cursor=pointer]:
+              - generic: Keseluruhan Data
+          - navigation [ref=f3e21]:
+            - link "Dashboard" [ref=f3e23] [cursor=pointer]:
+              - /url: /dashboard
+            - generic [ref=f3e376]:
+              - button "Data Terkonsolidasi (Pusat)" [ref=f3e377]
+              - generic [ref=f3e383]:
+                - link "Lembaga & Tenant" [ref=f3e384] [cursor=pointer]:
+                  - /url: /lembaga
+                - link "Semua Peserta" [ref=f3e390] [cursor=pointer]:
+                  - /url: /kader
+                - link "Semua Kegiatan" [ref=f3e397] [cursor=pointer]:
+                  - /url: /kegiatan
+                - link "Laporan Konsolidasi" [ref=f3e402] [cursor=pointer]:
+                  - /url: /laporan
+            - button "Administrasi Sistem" [ref=f3e74]
+            - button "Informasi & Bantuan" [ref=f3e80]
+        - generic [ref=f3e85]:
+          - button "Pengingat" [ref=f3e87]
+          - link [ref=f3e93] [cursor=pointer]:
+            - /url: /akun
+            - paragraph [ref=f3e94]: E2E Tester Admin
+            - paragraph [ref=f3e95]: Admin Pusat
+          - button "Keluar" [ref=f3e96] [cursor=pointer]
+    - generic [ref=f3e97]:
+      - generic [ref=f3e98]: Mode Pusat — Semua Lembaga
+      - main [ref=f3e105]:
+        - generic [ref=f3e106]:
+          - generic [ref=f3e107]:
+            - heading "Assalamu'alaikum, E2E Tester Admin" [level=1] [ref=f3e108]
+            - paragraph [ref=f3e109]: Mode Pusat — ringkasan lintas lembaga seluruh lembaga pelatihan
+          - generic [ref=f3e110]:
+            - generic [ref=f3e409]: Mode Pusat
+            - generic [ref=f3e111]: Admin Pusat
+        - generic [ref=f3e412]:
+          - generic [ref=f3e414]:
+            - generic [ref=f3e415]:
+              - generic [ref=f3e416]: Mode Pusat — Konsolidasi Nasional
+              - heading "Pengelola Lembaga Pelatihan" [level=2] [ref=f3e419]
+              - paragraph [ref=f3e420]:
+                - text: "Ringkasan konsolidasi lintas lembaga:"
+                - strong [ref=f3e421]: "9"
+                - text: lembaga terdaftar dengan total
+                - strong [ref=f3e422]: "9"
+                - text: peserta (6 aktif),
+                - strong [ref=f3e423]: "3"
+                - text: kelompok binaan, dan
+                - strong [ref=f3e424]: "7"
+                - text: kegiatan pelatihan.
+            - generic [ref=f3e425]:
+              - link "Kelola lembaga" [ref=f3e426] [cursor=pointer]:
+                - /url: /lembaga
+              - link "Laporan gabungan" [ref=f3e431] [cursor=pointer]:
+                - /url: /laporan
+              - link "Manajemen pengguna" [ref=f3e435] [cursor=pointer]:
+                - /url: /pengguna
+          - link [ref=f3e442] [cursor=pointer]:
+            - /url: /lembaga
+            - generic [ref=f3e443]:
+              - paragraph [ref=f3e453]: "9"
+              - paragraph [ref=f3e454]: Lembaga terdaftar
+              - paragraph [ref=f3e455]: 1 lembaga aktif memiliki peserta
+          - link [ref=f3e457] [cursor=pointer]:
+            - /url: /kader
+            - generic [ref=f3e458]:
+              - paragraph [ref=f3e469]: "9"
+              - paragraph [ref=f3e470]: Total seluruh peserta
+              - paragraph [ref=f3e471]: 6 aktif di seluruh lembaga (67%)
+          - link [ref=f3e473] [cursor=pointer]:
+            - /url: /kelompok
+            - generic [ref=f3e474]:
+              - paragraph [ref=f3e484]: "0"
+              - paragraph [ref=f3e485]: Kelompok & kelas
+              - paragraph [ref=f3e486]: 5 kelompok aktif berjalan
+          - link [ref=f3e488] [cursor=pointer]:
+            - /url: /kegiatan
+            - generic [ref=f3e489]:
+              - paragraph [ref=f3e498]: "0"
+              - paragraph [ref=f3e499]: Kegiatan & presensi
+              - paragraph [ref=f3e500]: Rata-rata 92% (12 presensi)
+          - generic [ref=f3e502]:
+            - generic [ref=f3e503]:
+              - generic [ref=f3e504]:
+                - heading "Peringkat Kehadiran Lembaga" [level=3] [ref=f3e505]
+                - generic [ref=f3e512]: 1 dari 9 aktif presensi
+              - generic [ref=f3e515]:
+                - generic [ref=f3e516]:
+                  - generic [ref=f3e517]: 🥇
+                  - generic [ref=f3e518]: Fakultas Ekonomi dan Bisnis
+                - generic [ref=f3e519]:
+                  - generic [ref=f3e520]: 11/12 hadir
+                  - generic [ref=f3e521]: 92%
+            - generic [ref=f3e523]:
+              - generic [ref=f3e524]:
+                - strong [ref=f3e525]: "8"
+                - text: lembaga belum memulai pencatatan presensi.
+              - link "Input Presensi →" [ref=f3e526] [cursor=pointer]:
+                - /url: /kegiatan
+          - generic [ref=f3e528]:
+            - generic [ref=f3e529]:
+              - generic [ref=f3e530]:
+                - heading "Sebaran Peserta Tiap Lembaga" [level=3] [ref=f3e531]
+                - paragraph [ref=f3e535]: Rasio peserta aktif terhadap total peserta per lembaga
+              - generic [ref=f3e536]: 9 Total Peserta
+            - generic [ref=f3e537]:
+              - generic [ref=f3e539]:
+                - generic [ref=f3e540]: Fakultas Ilmu sosial dan ilmu Politik
+                - generic [ref=f3e541]:
+                  - strong [ref=f3e542]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e543]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e546]:
+                - generic [ref=f3e547]: Fakultas Ekonomi dan Bisnis
+                - generic [ref=f3e548]:
+                  - strong [ref=f3e549]: "6"
+                  - text: aktif dari
+                  - strong [ref=f3e550]: "9"
+                  - text: peserta (67%)
+              - generic [ref=f3e553]:
+                - generic [ref=f3e554]: Fakultas Hukum
+                - generic [ref=f3e555]:
+                  - strong [ref=f3e556]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e557]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e560]:
+                - generic [ref=f3e561]: Fakultas Kedokteran
+                - generic [ref=f3e562]:
+                  - strong [ref=f3e563]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e564]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e567]:
+                - generic [ref=f3e568]: Fakultas Keguruan dan Ilmu Pendidikan
+                - generic [ref=f3e569]:
+                  - strong [ref=f3e570]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e571]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e574]:
+                - generic [ref=f3e575]: Fakultas Kehutanan
+                - generic [ref=f3e576]:
+                  - strong [ref=f3e577]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e578]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e581]:
+                - generic [ref=f3e582]: Fakultas Matematika dan Ilmu Pengetahuan Alam
+                - generic [ref=f3e583]:
+                  - strong [ref=f3e584]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e585]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e588]:
+                - generic [ref=f3e589]: Fakultas Pertanian
+                - generic [ref=f3e590]:
+                  - strong [ref=f3e591]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e592]: "0"
+                  - text: peserta (0%)
+              - generic [ref=f3e595]:
+                - generic [ref=f3e596]: Fakultas Teknik
+                - generic [ref=f3e597]:
+                  - strong [ref=f3e598]: "0"
+                  - text: aktif dari
+                  - strong [ref=f3e599]: "0"
+                  - text: peserta (0%)
+          - generic [ref=f3e602]:
+            - generic [ref=f3e603]:
+              - generic [ref=f3e604]:
+                - heading "Kondisi & Status Tiap Lembaga" [level=3] [ref=f3e605]
+                - paragraph [ref=f3e610]: Klik "Pantau Lembaga" untuk langsung beralih dan melihat data rinci lembaga tersebut.
+              - textbox "Cari nama lembaga..." [ref=f3e615]
+            - generic [ref=f3e616]:
+              - generic [ref=f3e617]:
+                - generic [ref=f3e618]:
+                  - generic [ref=f3e619]:
+                    - generic [ref=f3e620]:
+                      - paragraph [ref=f3e621]: Fakultas Ilmu sosial dan ilmu Politik
+                      - paragraph [ref=f3e622]: /ebi
+                    - generic [ref=f3e623]: Belum ada peserta
+                  - generic [ref=f3e626]:
+                    - generic [ref=f3e627]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e628]: 0%
+                - generic [ref=f3e629]:
+                  - generic [ref=f3e630]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e631] [cursor=pointer]
+              - generic [ref=f3e632]:
+                - generic [ref=f3e633]:
+                  - generic [ref=f3e634]:
+                    - generic [ref=f3e635]:
+                      - paragraph [ref=f3e636]: Fakultas Ekonomi dan Bisnis
+                      - paragraph [ref=f3e637]: /feb
+                    - generic [ref=f3e638]: Aktif
+                  - generic [ref=f3e641]:
+                    - generic [ref=f3e642]: 6 aktif dari 9 peserta
+                    - generic [ref=f3e643]: 67%
+                - generic [ref=f3e644]:
+                  - generic [ref=f3e645]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e646] [cursor=pointer]
+              - generic [ref=f3e647]:
+                - generic [ref=f3e648]:
+                  - generic [ref=f3e649]:
+                    - generic [ref=f3e650]:
+                      - paragraph [ref=f3e651]: Fakultas Hukum
+                      - paragraph [ref=f3e652]: /fh
+                    - generic [ref=f3e653]: Belum ada peserta
+                  - generic [ref=f3e656]:
+                    - generic [ref=f3e657]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e658]: 0%
+                - generic [ref=f3e659]:
+                  - generic [ref=f3e660]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e661] [cursor=pointer]
+              - generic [ref=f3e662]:
+                - generic [ref=f3e663]:
+                  - generic [ref=f3e664]:
+                    - generic [ref=f3e665]:
+                      - paragraph [ref=f3e666]: Fakultas Kedokteran
+                      - paragraph [ref=f3e667]: /saintek
+                    - generic [ref=f3e668]: Belum ada peserta
+                  - generic [ref=f3e671]:
+                    - generic [ref=f3e672]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e673]: 0%
+                - generic [ref=f3e674]:
+                  - generic [ref=f3e675]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e676] [cursor=pointer]
+              - generic [ref=f3e677]:
+                - generic [ref=f3e678]:
+                  - generic [ref=f3e679]:
+                    - generic [ref=f3e680]:
+                      - paragraph [ref=f3e681]: Fakultas Keguruan dan Ilmu Pendidikan
+                      - paragraph [ref=f3e682]: /hukum
+                    - generic [ref=f3e683]: Belum ada peserta
+                  - generic [ref=f3e686]:
+                    - generic [ref=f3e687]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e688]: 0%
+                - generic [ref=f3e689]:
+                  - generic [ref=f3e690]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e691] [cursor=pointer]
+              - generic [ref=f3e692]:
+                - generic [ref=f3e693]:
+                  - generic [ref=f3e694]:
+                    - generic [ref=f3e695]:
+                      - paragraph [ref=f3e696]: Fakultas Kehutanan
+                      - paragraph [ref=f3e697]: /fkm
+                    - generic [ref=f3e698]: Belum ada peserta
+                  - generic [ref=f3e701]:
+                    - generic [ref=f3e702]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e703]: 0%
+                - generic [ref=f3e704]:
+                  - generic [ref=f3e705]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e706] [cursor=pointer]
+              - generic [ref=f3e707]:
+                - generic [ref=f3e708]:
+                  - generic [ref=f3e709]:
+                    - generic [ref=f3e710]:
+                      - paragraph [ref=f3e711]: Fakultas Matematika dan Ilmu Pengetahuan Alam
+                      - paragraph [ref=f3e712]: /psiko
+                    - generic [ref=f3e713]: Belum ada peserta
+                  - generic [ref=f3e716]:
+                    - generic [ref=f3e717]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e718]: 0%
+                - generic [ref=f3e719]:
+                  - generic [ref=f3e720]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e721] [cursor=pointer]
+              - generic [ref=f3e722]:
+                - generic [ref=f3e723]:
+                  - generic [ref=f3e724]:
+                    - generic [ref=f3e725]:
+                      - paragraph [ref=f3e726]: Fakultas Pertanian
+                      - paragraph [ref=f3e727]: /adab
+                    - generic [ref=f3e728]: Belum ada peserta
+                  - generic [ref=f3e731]:
+                    - generic [ref=f3e732]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e733]: 0%
+                - generic [ref=f3e734]:
+                  - generic [ref=f3e735]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e736] [cursor=pointer]
+              - generic [ref=f3e737]:
+                - generic [ref=f3e738]:
+                  - generic [ref=f3e739]:
+                    - generic [ref=f3e740]:
+                      - paragraph [ref=f3e741]: Fakultas Teknik
+                      - paragraph [ref=f3e742]: /fdk
+                    - generic [ref=f3e743]: Belum ada peserta
+                  - generic [ref=f3e746]:
+                    - generic [ref=f3e747]: 0 aktif dari 0 peserta
+                    - generic [ref=f3e748]: 0%
+                - generic [ref=f3e749]:
+                  - generic [ref=f3e750]: Lihat data khusus lembaga
+                  - button "Pantau Lembaga" [ref=f3e751] [cursor=pointer]
+          - generic [ref=f3e753]:
+            - generic [ref=f3e754]:
+              - generic [ref=f3e755]:
+                - heading "Kegiatan Terkini Seluruh Lembaga" [level=3] [ref=f3e756]
+                - paragraph [ref=f3e757]: Agenda terbaru yang terlaksana di berbagai lembaga
+              - link "Lihat semua" [ref=f3e758] [cursor=pointer]:
+                - /url: /kegiatan
+            - list [ref=f3e759]:
+              - listitem [ref=f3e760]:
+                - link "BIT 2 16 Sep 2026 · Masjid FEB · Fakultas Ekonomi dan Bisnis daurah" [ref=f3e761] [cursor=pointer]:
+                  - /url: /kegiatan
+                  - generic [ref=f3e763]:
+                    - paragraph [ref=f3e764]: BIT 2
+                    - paragraph [ref=f3e765]: 16 Sep 2026 · Masjid FEB · Fakultas Ekonomi dan Bisnis
+                  - generic [ref=f3e766]: daurah
+              - listitem [ref=f3e770]:
+                - link "PMDK 26 Agu 2026 · Fakultas Ekonomi dan Bisnis daurah" [ref=f3e771] [cursor=pointer]:
+                  - /url: /kegiatan
+                  - generic [ref=f3e773]:
+                    - paragraph [ref=f3e774]: PMDK
+                    - paragraph [ref=f3e775]: 26 Agu 2026 · Fakultas Ekonomi dan Bisnis
+                  - generic [ref=f3e776]: daurah
+              - listitem [ref=f3e780]:
+                - link "Raker PROCA 25 Agu 2026 · ISOKU · Fakultas Ekonomi dan Bisnis lainnya" [ref=f3e781] [cursor=pointer]:
+                  - /url: /kegiatan
+                  - generic [ref=f3e783]:
+                    - paragraph [ref=f3e784]: Raker PROCA
+                    - paragraph [ref=f3e785]: 25 Agu 2026 · ISOKU · Fakultas Ekonomi dan Bisnis
+                  - generic [ref=f3e786]: lainnya
+              - listitem [ref=f3e790]:
+                - link "Mabar 19 Agu 2026 · Fakultas Ekonomi dan Bisnis halaqah" [ref=f3e791] [cursor=pointer]:
+                  - /url: /kegiatan
+                  - generic [ref=f3e793]:
+                    - paragraph [ref=f3e794]: Mabar
+                    - paragraph [ref=f3e795]: 19 Agu 2026 · Fakultas Ekonomi dan Bisnis
+                  - generic [ref=f3e796]: halaqah
+              - listitem [ref=f3e800]:
+                - link "BIT 1 13 Agu 2026 · Masjid FEB · Fakultas Ekonomi dan Bisnis daurah" [ref=f3e801] [cursor=pointer]:
+                  - /url: /kegiatan
+                  - generic [ref=f3e803]:
+                    - paragraph [ref=f3e804]: BIT 1
+                    - paragraph [ref=f3e805]: 13 Agu 2026 · Masjid FEB · Fakultas Ekonomi dan Bisnis
+                  - generic [ref=f3e806]: daurah
+          - generic [ref=f3e811]:
+            - generic [ref=f3e812]:
+              - heading "Langkah Cepat Administrasi Pusat" [level=3] [ref=f3e813]
+              - paragraph [ref=f3e814]: Akses instan ke modul penting pengelolaan tingkat pusat
+            - generic [ref=f3e815]:
+              - link [ref=f3e816] [cursor=pointer]:
+                - /url: /lembaga
+                - generic [ref=f3e822]:
+                  - paragraph [ref=f3e823]: Kelola Lembaga & Tenant Pelatihan
+                  - paragraph [ref=f3e824]: Tambah fakultas/cabang baru, atur kode gerbang lembaga
+              - link [ref=f3e828] [cursor=pointer]:
+                - /url: /laporan
+                - generic [ref=f3e833]:
+                  - paragraph [ref=f3e834]: Laporan Konsolidasi Seluruh Lembaga
+                  - paragraph [ref=f3e835]: Ekspor rekapitulasi data gabungan ke Excel/PDF
+              - link [ref=f3e839] [cursor=pointer]:
+                - /url: /pengguna
+                - generic [ref=f3e846]:
+                  - paragraph [ref=f3e847]: Manajemen Pengguna & Izin Akses Halaman
+                  - paragraph [ref=f3e848]: Atur akun admin, instruktur, dan centang izin halaman
+              - link [ref=f3e852] [cursor=pointer]:
+                - /url: /struktur
+                - generic [ref=f3e859]:
+                  - paragraph [ref=f3e860]: Susun Struktur Organisasi Pusat
+                  - paragraph [ref=f3e861]: Bagan hierarki pengurus dan pengelola pusat
+        - button "Buka chat AI" [ref=f3e330]
+  - region "Notifications alt+T"

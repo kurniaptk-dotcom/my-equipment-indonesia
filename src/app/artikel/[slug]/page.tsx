@@ -9,11 +9,15 @@ import { ReadingProgressBar } from '@/components/reading-progress-bar';
 import { ArticleTableOfContents } from '@/components/article-table-of-contents';
 import { parseHeadings } from '@/lib/toc';
 import { waLink } from '@/data/catalog';
-import { getArticleBySlug, getArticles, getContactSettings, getSeoSettings } from '@/lib/content';
+import { getArticleBySlug, getArticles, getContactSettings, getSeoSettings, seedArticles } from '@/lib/content';
 import { getSiteUrl } from '@/lib/site-url';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 type Params = Promise<{ slug: string }>;
+
+export async function generateStaticParams() {
+  return seedArticles.filter((article) => article.published).map((article) => ({ slug: article.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;

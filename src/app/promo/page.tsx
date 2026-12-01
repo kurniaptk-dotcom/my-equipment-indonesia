@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export default async function PromoPage() {
   const [promos, contact] = await Promise.all([getPromos(), getContactSettings()]);

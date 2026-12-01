@@ -16,12 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
     canonical: '/produk',
   });
 }
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
-export default async function Produk({ searchParams }: { searchParams: Promise<{ kategori?: string }> }) {
-  const params = await searchParams;
+export default async function Produk() {
   const [categories,products,contact]=await Promise.all([getCategories(),getProducts(),getContactSettings()]);
-  const initialCategory = categories.some((category) => category.slug === params.kategori) ? params.kategori ?? '' : '';
+  const initialCategory = '';
   const contactHref = waLink('Halo My Equipment, saya sedang melihat katalog produk. Mohon rekomendasi produk yang sesuai kebutuhan laundry saya. Sumber: katalog My Equipment.', contact.whatsapp, 'CATALOG-HERO-CHECK');
   const siteUrl = getSiteUrl();
 

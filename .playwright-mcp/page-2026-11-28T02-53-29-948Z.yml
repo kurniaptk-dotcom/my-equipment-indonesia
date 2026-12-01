@@ -1,0 +1,208 @@
+- generic:
+  - generic [aria-hidden]:
+    - complementary:
+      - generic:
+        - generic:
+          - link:
+            - /url: /dashboard
+          - paragraph: Sistem Manajemen Talenta Pelatihan
+        - generic:
+          - generic: Mode Lembaga · Fakultas Ilmu sosial dan ilmu Politik
+          - generic:
+            - paragraph: Lihat sebagai lembaga
+            - combobox [expanded]:
+              - generic: Fakultas Ilmu sosial dan ilmu Politik
+          - navigation:
+            - generic:
+              - link:
+                - /url: /dashboard
+                - generic: Dashboard
+            - generic:
+              - button:
+                - generic: Pelatihan & Peserta
+              - generic:
+                - generic:
+                  - link:
+                    - /url: /kader
+                    - generic: Peserta Pelatihan
+                  - link:
+                    - /url: /kelompok
+                    - generic: Kelompok & Kelas
+                  - link:
+                    - /url: /kegiatan
+                    - generic: Kegiatan & Presensi
+                  - link:
+                    - /url: /pembinaan
+                    - generic: Progres & Evaluasi
+                  - link:
+                    - /url: /rapat
+                    - generic: Rapat Internal
+            - generic:
+              - button:
+                - generic: Pengelolaan & Data
+            - generic:
+              - button:
+                - generic: Administrasi Sistem
+            - generic:
+              - button:
+                - generic: Informasi & Bantuan
+        - generic:
+          - generic:
+            - button:
+              - generic: Pengingat
+          - link:
+            - /url: /akun
+            - paragraph: E2E Tester Admin
+            - paragraph: Admin Pusat
+          - button: Keluar
+    - generic:
+      - generic: "Fokus: Fakultas Ilmu sosial dan ilmu Politik"
+      - main:
+        - generic:
+          - generic:
+            - heading [level=1]: Assalamu'alaikum, E2E Tester Admin
+            - paragraph: Ringkasan pendampingan peserta Fakultas Ilmu sosial dan ilmu Politik
+          - generic: Admin Pusat
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: Ringkasan pendampingan
+                - heading [level=2]: Fakultas Ilmu sosial dan ilmu Politik
+                - paragraph: 0 catatan presensi terekam dari 0 kegiatan. Pantau konsistensi peserta dan tindak lanjuti yang mulai menurun.
+              - generic:
+                - generic:
+                  - paragraph: "0"
+                  - paragraph: Hadir
+                - generic:
+                  - paragraph: "0"
+                  - paragraph: Izin
+                - generic:
+                  - paragraph: "0"
+                  - paragraph: Sakit
+                - generic:
+                  - paragraph: "0"
+                  - paragraph: Alpa
+              - generic:
+                - link:
+                  - /url: /kegiatan
+                  - text: Input presensi
+                - link:
+                  - /url: /kader
+                  - text: Kelola peserta
+          - generic:
+            - link:
+              - /url: /kader
+              - generic:
+                - paragraph: "0"
+                - paragraph: Total peserta
+          - generic:
+            - link:
+              - /url: /kader
+              - generic:
+                - paragraph: "0"
+                - paragraph: Peserta aktif
+          - generic:
+            - link:
+              - /url: /kelompok
+              - generic:
+                - paragraph: "0"
+                - paragraph: Total kelompok aktif
+                - paragraph: dari 0 kelompok pendampingan
+          - generic:
+            - link:
+              - /url: /kader
+              - generic:
+                - paragraph: "0"
+                - paragraph: Belum terbina
+                - paragraph: peserta belum masuk kelompok
+          - generic:
+            - link:
+              - /url: /kegiatan
+              - generic:
+                - paragraph: "0"
+                - paragraph: Kegiatan
+          - generic:
+            - link:
+              - /url: /marhalah
+              - generic:
+                - paragraph: "0"
+                - paragraph: Jenjang aktif
+                - paragraph: Tahapan pembinaan terdefinisi
+          - generic:
+            - link:
+              - /url: /rapat
+              - generic:
+                - paragraph: "0"
+                - paragraph: Rapat internal
+                - paragraph: rapat pengelola tercatat
+          - generic:
+            - generic:
+              - paragraph: 0%
+              - paragraph: Tingkat kehadiran
+              - link:
+                - /url: /kegiatan
+                - text: Kelola presensi
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - paragraph: 0%
+                  - paragraph: kehadiran
+              - paragraph: Rata-rata kehadiran seluruh kegiatan
+              - link:
+                - /url: /kegiatan
+                - text: Kelola presensi
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=3]: Distribusi jenjang (marhalah)
+                - link:
+                  - /url: /marhalah
+                  - text: Atur jenjang
+              - paragraph: Belum ada data kader.
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=3]: Perkembangan peserta per angkatan
+                - paragraph: Jumlah peserta tiap angkatan, dipilah menurut status keaktifan.
+              - paragraph: Belum ada data peserta.
+          - generic:
+            - generic:
+              - generic:
+                - heading [level=3]: Kegiatan terkini
+                - link:
+                  - /url: /kegiatan
+                  - text: Lihat semua
+              - paragraph: Belum ada kegiatan terjadwal.
+          - generic:
+            - generic:
+              - heading [level=3]: Langkah cepat
+              - link:
+                - /url: /kader
+                - generic: Tambah & kelola data peserta
+              - link:
+                - /url: /kelompok
+                - generic: Kelola kelompok, sesi pelatihan & kehadiran anggota
+              - link:
+                - /url: /kegiatan
+                - generic: Jadwalkan kegiatan & presensi
+              - link:
+                - /url: /marhalah
+                - generic: Atur tahapan & kelompok pendampingan
+              - link:
+                - /url: /rapat
+                - generic: Catat rapat internal pengelola
+        - button
+  - region "Notifications alt+T"
+  - listbox [ref=f3e340]:
+    - option "Keseluruhan Data" [ref=f3e341]
+    - option "Fakultas Ilmu sosial dan ilmu Politik" [active] [selected] [ref=f3e344]
+    - option "Fakultas Ekonomi dan Bisnis" [ref=f3e350]
+    - option "Fakultas Hukum" [ref=f3e353]
+    - option "Fakultas Kedokteran" [ref=f3e356]
+    - option "Fakultas Keguruan dan Ilmu Pendidikan" [ref=f3e359]
+    - option "Fakultas Kehutanan" [ref=f3e362]
+    - option "Fakultas Matematika dan Ilmu Pengetahuan Alam" [ref=f3e365]
+    - option "Fakultas Pertanian" [ref=f3e368]
+    - option "Fakultas Teknik" [ref=f3e371]
