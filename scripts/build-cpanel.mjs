@@ -222,8 +222,13 @@ try {
   console.log('Step 3/4: Generating .htaccess for Dewaweb cPanel...');
   writeHtaccess();
 
-  console.log('Step 4/4: Creating upload-ready ZIP archive...');
-  createZip();
+  const skipZip = process.argv.includes('--no-zip') || process.env.CI === 'true';
+  if (skipZip) {
+    console.log('Step 4/4: Skipping ZIP creation (CI / --no-zip mode). Output ready in out/.');
+  } else {
+    console.log('Step 4/4: Creating upload-ready ZIP archive...');
+    createZip();
+  }
 } finally {
   console.log('Restoring stashed server-only routes...');
   restoreFromStash();

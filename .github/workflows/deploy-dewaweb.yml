@@ -1,0 +1,64 @@
+name: Deploy My Equipment to Dewaweb cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dewaweb-main
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build Static Export & Deploy to Dewaweb
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export & generate .htaccess
+        run: node scripts/build-cpanel.mjs --no-zip
+
+      - name: Verify build output
+        run: |
+          test -f out/index.html
+          test -f out/.htaccess
+          test -f out/sitemap.xml
+          echo "Verified out/index.html, out/.htaccess, and out/sitemap.xml"
+
+      - name: Sync out/ to Dewaweb cPanel via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.DEWAWEB_FTP_SERVER }}
+          username: ${{ secrets.DEWAWEB_FTP_USERNAME }}
+          password: ${{ secrets.DEWAWEB_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./out/
+          server-dir: ./
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .well-known/**
+            produk.mylaundry.co.id/**
+            produk.mylaundry.co.id.zip
+            google475d8a988894142c.html
+            googleaf8e75b755573444.html
+            v0bdez09ql6ke15r8cscjghxqhhw79.html
+
+      - name: Notify IndexNow (Bing, Copilot, ChatGPT Search)
+        continue-on-error: true
+        run: npm run seo:indexnow
