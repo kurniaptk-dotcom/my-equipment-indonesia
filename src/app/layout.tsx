@@ -323,7 +323,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
+            function gtag(){dataLayer.push(arguments);} window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
@@ -374,6 +374,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     lead_source: leadSource,
                     lead_page: leadPage,
                     lead_placement: leadPlacement,
+                    transport_type: 'beacon',
                     page_path: window.location.pathname
                   });
                   // Custom WhatsApp Lead Event
@@ -384,6 +385,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     lead_source: leadSource,
                     lead_page: leadPage,
                     lead_placement: leadPlacement,
+                    transport_type: 'beacon',
                     page_path: window.location.pathname
                   });
                 }
