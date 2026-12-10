@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import '@fontsource-variable/plus-jakarta-sans';
 import './globals.css';
 import './interactions.css';
@@ -316,14 +315,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="id">
       <head>
-        <Script
+        <script
+          async
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
+        <script
+          id="google-analytics"
+          dangerouslySetInnerHTML={{
+            __html: `
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);} window.gtag = gtag;
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
@@ -362,37 +364,35 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     if (placementMatch) leadPlacement = placementMatch[1].trim();
                   } catch (err) {}
 
-                  // Social-share links are not lead CTAs; only track tagged links.
-                  if (!explicitRef && !extractedRef) return;
-                  var finalRef = explicitRef || extractedRef || (target.innerText ? target.innerText.trim().slice(0, 50) : (target.getAttribute('title') || 'UNTAGGED_LINK'));
+                  // Ignore pure share links (wa.me/?text= without phone number)
+                  var isShareLink = /wa\\.me\\/\\?text=/i.test(target.href);
+                  if (isShareLink && !explicitRef && !extractedRef) return;
 
-                  // Standard GA4 Lead Conversion Event
-                  gtag('event', 'generate_lead', {
+                  var finalRef = explicitRef || extractedRef || (target.innerText ? target.innerText.trim().slice(0, 50) : (target.getAttribute('title') || 'WEB-GENERAL'));
+                  var eventPayload = {
                     event_category: 'lead',
                     event_label: finalRef,
                     ref_code: finalRef,
-                    lead_source: leadSource,
-                    lead_page: leadPage,
-                    lead_placement: leadPlacement,
-                    transport_type: 'beacon',
-                    page_path: window.location.pathname
-                  });
-                  // Custom WhatsApp Lead Event
-                  gtag('event', 'whatsapp_lead_click', {
-                    event_category: 'conversion',
-                    event_label: finalRef,
-                    ref_code: finalRef,
-                    lead_source: leadSource,
-                    lead_page: leadPage,
-                    lead_placement: leadPlacement,
-                    transport_type: 'beacon',
-                    page_path: window.location.pathname
-                  });
+                    lead_source: leadSource || 'Website',
+                    lead_page: leadPage || window.location.pathname,
+                    lead_placement: leadPlacement || finalRef,
+                    link_url: target.href,
+                    page_path: window.location.pathname,
+                    transport_type: 'beacon'
+                  };
+
+                  // Event utama yang seragam dengan laporan Engagement > Peristiwa
+                  gtag('event', 'click_whatsapp', eventPayload);
+                  // Custom WhatsApp Lead Event (backward compatibility)
+                  gtag('event', 'whatsapp_lead_click', eventPayload);
+                  // Standard GA4 Lead Conversion Event
+                  gtag('event', 'generate_lead', eventPayload);
                 }
               }
-            });
-          `}
-        </Script>
+            }, true);
+          `,
+          }}
+        />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph).replace(/</g, '\\u003c') }} />
