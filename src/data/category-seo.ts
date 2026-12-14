@@ -45,8 +45,12 @@ export const CATEGORY_SEO_MAP: Record<string, CategorySeoContent> = {
         title: 'Perbandingan Speed Queen vs Maytag untuk Laundry Koin & Komersial di Kalimantan',
       },
       {
-        slug: 'dryer-gas-vs-dryer-listrik-usaha-laundry-hemat-biaya-kalbar',
-        title: 'Dryer Gas 150W vs Dryer Listrik 2.200W: Perbandingan Biaya Operasional per Kg',
+        slug: 'perbandingan-mesin-cuci-front-load-lg-vs-electrolux-vs-samsung-laundry-2026',
+        title: 'Perbandingan Mesin Cuci Front Load LG vs Electrolux vs Samsung 2026',
+      },
+      {
+        slug: 'rincian-ongkir-pengiriman-kargo-peti-kayu-mesin-laundry-kalimantan',
+        title: 'Rincian Ongkir & Pengiriman Kargo Peti Kayu Mesin Laundry se-Kalimantan',
       },
     ],
   },

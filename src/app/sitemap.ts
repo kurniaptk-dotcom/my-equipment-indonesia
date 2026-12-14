@@ -104,6 +104,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         'distributor-mesin-laundry-se-kalimantan-panduan-ekosistem-dan-paket-usaha',
         'harga-setrika-uap-boiler-15-liter-vs-25-liter-vs-setrika-listrik-laundry',
         'perbandingan-mesin-laundry-speed-queen-vs-maytag-kalimantan',
+        'rincian-ongkir-pengiriman-kargo-peti-kayu-mesin-laundry-kalimantan',
+        'perbandingan-mesin-cuci-front-load-lg-vs-electrolux-vs-samsung-laundry-2026',
+        'peluang-modal-usaha-laundry-bontang-kawasan-industri-kaltim',
       ].includes(article.slug);
 
       return {
