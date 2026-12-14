@@ -20,44 +20,64 @@ const pages = [
   '/garansi-servis',
   '/kontak',
 ];
-const CITY_ALIASES = ['putussibau', 'ngabang', 'nanga-pinoh', 'sukadana', 'balik-papan', 'sepaku', 'penajam', 'palangkaraya', 'pangkalanbun', 'tanjungselor', 'bulungan', 'kota-bontang'];
 
 export const dynamic = 'force-static';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl();
-  const [products, categories, portfolio, articles]=await Promise.all([getProducts(),getCategories(),getPortfolio(),getArticles()]);
-  const publicPages=pages.filter((path)=>path!=='/artikel' || articles.length>0).filter((path)=>path!=='/inspirasi' || portfolio.length>0);
+  const toCanonicalUrl = (path: string) =>
+    path === '' ? `${site}/` : `${site}${path.endsWith('/') ? path : `${path}/`}`;
+  const buildDate = new Date();
+  const [products, categories, portfolio, articles] = await Promise.all([
+    getProducts(),
+    getCategories(),
+    getPortfolio(),
+    getArticles(),
+  ]);
+  const publicPages = pages
+    .filter((path) => path !== '/artikel' || articles.length > 0)
+    .filter((path) => path !== '/inspirasi' || portfolio.length > 0);
+
   return [
     ...publicPages.map((path) => ({
-      url: `${site}${path}`,
-      changeFrequency: path === '' || path === '/paket-usaha' ? ('daily' as const) : path === '/paket-usaha/proposal' ? ('weekly' as const) : ('weekly' as const),
-      priority: path === '' ? 1 : path === '/paket-usaha' ? 0.95 : path === '/paket-usaha/proposal' ? 0.9 : 0.7,
+      url: toCanonicalUrl(path),
+      lastModified: buildDate,
+      changeFrequency:
+        path === '' || path === '/paket-usaha'
+          ? ('daily' as const)
+          : ('weekly' as const),
+      priority:
+        path === ''
+          ? 1
+          : path === '/paket-usaha'
+          ? 0.95
+          : path === '/paket-usaha/proposal'
+          ? 0.9
+          : 0.75,
     })),
     ...categories.map((category) => ({
-      url: `${site}/produk/kategori/${category.slug}`,
-      lastModified: new Date(),
+      url: toCanonicalUrl(`/produk/kategori/${category.slug}`),
+      lastModified: buildDate,
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
     ...EXPANSION_CITIES.map((city) => ({
-      url: `${site}/wilayah/${city.slug}`,
-      lastModified: new Date(),
+      url: toCanonicalUrl(`/wilayah/${city.slug}`),
+      lastModified: buildDate,
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
     ...KALBAR_CITIES.map((city) => ({
-      url: `${site}/wilayah/${city.slug}`,
-      lastModified: new Date(),
+      url: toCanonicalUrl(`/wilayah/${city.slug}`),
+      lastModified: buildDate,
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
-    ...CITY_ALIASES.map((alias) => ({
-      url: `${site}/wilayah/${alias}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
+    ...products.map((product) => ({
+      url: toCanonicalUrl(`/produk/${product.slug}`),
+      lastModified: buildDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
-    ...products.map((product) => ({ url: `${site}/produk/${product.slug}`, changeFrequency: 'monthly' as const, priority: 0.65 })),
     ...articles.map((article) => {
       const isPillar = [
         'peluang-usaha-laundry-mess-sawit-dan-tambang-kalbar',
@@ -87,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ].includes(article.slug);
 
       return {
-        url: `${site}/artikel/${article.slug}`,
+        url: toCanonicalUrl(`/artikel/${article.slug}`),
         lastModified: new Date(article.updatedAt),
         changeFrequency: isPillar ? ('weekly' as const) : ('monthly' as const),
         priority: isPillar ? 0.8 : 0.65,

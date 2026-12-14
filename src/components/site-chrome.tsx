@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { storeUrl, waLink } from '@/data/catalog';
+import { categories, storeUrl, waLink } from '@/data/catalog';
 import { KALBAR_CITIES } from '@/data/cities';
+import { EXPANSION_CITIES } from '@/data/expansion-cities';
 import type { ContactSettings } from '@/lib/content';
 import { SiteNavigation } from '@/components/site-navigation';
 
@@ -54,7 +55,18 @@ export function SiteFooter({ contact }: { contact: ContactSettings }) {
       </div>
     </div>
     <div className="wrap footer-regions">
-      <span className="footer-regions-title">Layanan Mesin & Paket Usaha Laundry 14 Kabupaten/Kota Kalbar:</span>
+      <span className="footer-regions-title">Kategori Mesin &amp; Perlengkapan Laundry:</span>
+      <div className="footer-regions-links">
+        {categories.map((cat, idx) => (
+          <span key={cat.slug}>
+            <Link href={`/produk/kategori/${cat.slug}`} title={`Jual ${cat.title} Laundry Pontianak & Kalimantan`}>
+              {cat.title}
+            </Link>
+            {idx < categories.length - 1 && <span aria-hidden="true"> • </span>}
+          </span>
+        ))}
+      </div>
+      <span className="footer-regions-title" style={{ marginTop: '0.85rem', display: 'block' }}>Layanan Mesin &amp; Paket Usaha Laundry 14 Kabupaten/Kota Kalbar:</span>
       <div className="footer-regions-links">
         {KALBAR_CITIES.map((city, idx) => (
           <span key={city.slug}>
@@ -62,6 +74,17 @@ export function SiteFooter({ contact }: { contact: ContactSettings }) {
               {city.name}
             </Link>
             {idx < KALBAR_CITIES.length - 1 && <span aria-hidden="true"> • </span>}
+          </span>
+        ))}
+      </div>
+      <span className="footer-regions-title" style={{ marginTop: '0.85rem', display: 'block' }}>Pengiriman &amp; Paket Usaha Laundry Ekspansi se-Kalimantan (Kaltim, Kalsel, Kalteng, Kaltara &amp; IKN):</span>
+      <div className="footer-regions-links">
+        {EXPANSION_CITIES.map((city, idx) => (
+          <span key={city.slug}>
+            <Link href={`/wilayah/${city.slug}`} title={`Paket Usaha & Mesin Laundry di ${city.name}`}>
+              {city.name}
+            </Link>
+            {idx < EXPANSION_CITIES.length - 1 && <span aria-hidden="true"> • </span>}
           </span>
         ))}
       </div>

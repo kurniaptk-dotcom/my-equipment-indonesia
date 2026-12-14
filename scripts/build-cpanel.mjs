@@ -97,6 +97,25 @@ ErrorDocument 404 /404/index.html
   RewriteCond %{HTTP_HOST} ^myequipmentindonesia\\.com$ [NC]
   RewriteRule ^(.*)$ https://www.myequipmentindonesia.com/$1 [R=301,L]
 
+  # 1b. Canonical Trailing Slash for Directory Routes (Syncs with sitemap.xml & <link rel="canonical">)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ https://www.myequipmentindonesia.com/$1/ [R=301,L]
+
+  # 1c. City Alias 301 Redirects (Consolidate SEO Equity into 24 Canonical City Pages)
+  RewriteRule ^wilayah/putussibau/?$ /wilayah/kapuas-hulu/ [R=301,L]
+  RewriteRule ^wilayah/ngabang/?$ /wilayah/landak/ [R=301,L]
+  RewriteRule ^wilayah/nanga-pinoh/?$ /wilayah/melawi/ [R=301,L]
+  RewriteRule ^wilayah/sukadana/?$ /wilayah/kayong-utara/ [R=301,L]
+  RewriteRule ^wilayah/balik-papan/?$ /wilayah/balikpapan/ [R=301,L]
+  RewriteRule ^wilayah/sepaku/?$ /wilayah/ikn-nusantara/ [R=301,L]
+  RewriteRule ^wilayah/penajam/?$ /wilayah/ikn-nusantara/ [R=301,L]
+  RewriteRule ^wilayah/palangkaraya/?$ /wilayah/palangka-raya/ [R=301,L]
+  RewriteRule ^wilayah/palangka-raya-kota/?$ /wilayah/palangka-raya/ [R=301,L]
+  RewriteRule ^wilayah/pangkalanbun/?$ /wilayah/pangkalan-bun/ [R=301,L]
+  RewriteRule ^wilayah/tanjungselor/?$ /wilayah/tanjung-selor/ [R=301,L]
+  RewriteRule ^wilayah/bulungan/?$ /wilayah/tanjung-selor/ [R=301,L]
+  RewriteRule ^wilayah/kota-bontang/?$ /wilayah/bontang/ [R=301,L]
+
   # 2. Legacy WordPress 301 Permanent Redirects (SEO Equity Preservation)
   RewriteRule ^author(/.*)?$ /tentang-kami/ [R=301,L]
   RewriteRule ^paket-usaha-laundry-pontianak/?$ /paket-usaha/ [R=301,L]
