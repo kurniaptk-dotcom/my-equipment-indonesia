@@ -110,6 +110,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         'cara-instalasi-pipa-gas-listrik-dan-plumbing-ruko-laundry-pemula',
         'peluang-modal-usaha-laundry-samarinda-dan-banjarbaru-kalimantan',
         'daftar-sparepart-fast-moving-dryer-gas-dan-boiler-laundry-wajib-stok',
+        'cara-menghitung-hpp-dan-tarif-laundry-kiloan-express-kalimantan-2026',
+        'peluang-modal-usaha-laundry-ketapang-sintang-dan-singkawang-kalbar',
+        'panduan-memilih-dryer-konversi-gas-diamante-vs-beko-vs-maytag-laundry',
       ].includes(article.slug);
 
       return {

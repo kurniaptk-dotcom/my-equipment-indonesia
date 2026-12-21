@@ -45,12 +45,12 @@ export const CATEGORY_SEO_MAP: Record<string, CategorySeoContent> = {
         title: 'Perbandingan Speed Queen vs Maytag untuk Laundry Koin & Komersial di Kalimantan',
       },
       {
-        slug: 'perbandingan-mesin-cuci-front-load-lg-vs-electrolux-vs-samsung-laundry-2026',
-        title: 'Perbandingan Mesin Cuci Front Load LG vs Electrolux vs Samsung 2026',
+        slug: 'panduan-memilih-dryer-konversi-gas-diamante-vs-beko-vs-maytag-laundry',
+        title: 'Dryer Konversi Gas Diamante vs Beko vs Maytag: Mana Paling Awet & Hemat?',
       },
       {
-        slug: 'rincian-ongkir-pengiriman-kargo-peti-kayu-mesin-laundry-kalimantan',
-        title: 'Rincian Ongkir & Pengiriman Kargo Peti Kayu Mesin Laundry se-Kalimantan',
+        slug: 'perbandingan-mesin-cuci-front-load-lg-vs-electrolux-vs-samsung-laundry-2026',
+        title: 'Perbandingan Mesin Cuci Front Load LG vs Electrolux vs Samsung 2026',
       },
     ],
   },
@@ -118,6 +118,10 @@ export const CATEGORY_SEO_MAP: Record<string, CategorySeoContent> = {
       },
     ],
     relatedArticles: [
+      {
+        slug: 'cara-menghitung-hpp-dan-tarif-laundry-kiloan-express-kalimantan-2026',
+        title: 'Cara Menghitung HPP & Menentukan Tarif Laundry Kiloan & Express 2026',
+      },
       {
         slug: 'studi-kasus-outlet-sukses-mitra-laundry-kalbar',
         title: 'Studi Kasus Outlet Sukses Mitra Laundry di Kalimantan Barat',
