@@ -206,6 +206,10 @@ export const CATEGORY_SEO_MAP: Record<string, CategorySeoContent> = {
     ],
     relatedArticles: [
       {
+        slug: 'cara-instalasi-pipa-gas-listrik-dan-plumbing-ruko-laundry-pemula',
+        title: 'Panduan Instalasi Ruko Laundry: Daya Listrik PLN, Pipa Gas LPG & Plumbing',
+      },
+      {
         slug: 'panduan-memilih-paket-laundry-modal-15-juta-25-juta-50-juta',
         title: 'Panduan Memilih Paket Laundry Modal 15 Juta, 25 Juta, hingga 50 Juta',
       },
@@ -235,6 +239,10 @@ export const CATEGORY_SEO_MAP: Record<string, CategorySeoContent> = {
       },
     ],
     relatedArticles: [
+      {
+        slug: 'daftar-sparepart-fast-moving-dryer-gas-dan-boiler-laundry-wajib-stok',
+        title: 'Daftar 7 Sparepart Fast-Moving Dryer Gas & Boiler Wajib Distok',
+      },
       {
         slug: 'penyebab-dryer-gas-tidak-mau-panas-dan-solusi-pemantik-laundry',
         title: 'Penyebab Dryer Gas Tidak Mau Panas & Solusi Pemantik Laundry',

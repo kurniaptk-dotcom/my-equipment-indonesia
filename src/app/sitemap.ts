@@ -107,6 +107,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         'rincian-ongkir-pengiriman-kargo-peti-kayu-mesin-laundry-kalimantan',
         'perbandingan-mesin-cuci-front-load-lg-vs-electrolux-vs-samsung-laundry-2026',
         'peluang-modal-usaha-laundry-bontang-kawasan-industri-kaltim',
+        'cara-instalasi-pipa-gas-listrik-dan-plumbing-ruko-laundry-pemula',
+        'peluang-modal-usaha-laundry-samarinda-dan-banjarbaru-kalimantan',
+        'daftar-sparepart-fast-moving-dryer-gas-dan-boiler-laundry-wajib-stok',
       ].includes(article.slug);
 
       return {
