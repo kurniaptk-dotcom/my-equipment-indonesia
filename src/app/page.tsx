@@ -10,8 +10,8 @@ import { createPageMetadata } from '@/lib/page-metadata';
 
 export async function generateMetadata() {
   return createPageMetadata({
-    title: { absolute: 'Pusat Mesin dan Paket Usaha Laundry Mandiri Kalbar' },
-    description: 'Pusat mesin laundry komersial & paket usaha laundry mandiri 0% royalti di Kalbar. Ready stock washer front load, dryer konversi gas 150W, dan setrika boiler.',
+    title: { absolute: 'My Equipment Indonesia | Pusat Mesin & Paket Usaha Laundry Kalimantan' },
+    description: 'Pusat mesin laundry komersial & paket usaha laundry mandiri 0% royalti di Pontianak & se-Kalimantan. Ready stock washer front load, dryer konversi gas 150W, dan setrika uap boiler.',
     canonical: '/',
   });
 }

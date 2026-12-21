@@ -20,8 +20,8 @@ import { BrandTrustStrip } from '@/components/brand-trust-strip';
 
 export async function generateMetadata(): Promise<Metadata> {
   return createPageMetadata({
-    title: { absolute: 'Paket Usaha Laundry Mulai Rp 16,5 Juta (0% Royalti) | My Equipment' },
-    description: 'Paket usaha laundry kiloan & koin siap buka mulai Rp 16,5 Juta di Pontianak & se-Kalimantan. 0% royalti, dryer gas 150W, gratis instalasi & training SOP.',
+    title: { absolute: 'Paket Usaha Laundry 2026 Mulai Rp 15–16,5 Jutaan (0% Royalti + RAB) | My Equipment' },
+    description: 'Buka usaha laundry kiloan atau koin autopilot tanpa royalti. Tersedia rincian modal, estimasi balik modal (BEP), & gratis proposal RAB. Konsultasi via WhatsApp!',
     canonical: '/paket-usaha',
   });
 }

@@ -117,7 +117,7 @@ export const products: Product[] = [
     storeUrl: `${storeUrl}product-category/mesin-laundry-pontianak/`,
   },
   {
-    slug: 'mesin-pengering-maytag-mdg28', legacySlugs: ['jual-dryer-maytag-pontianak', 'dryer-maytag-gas-pontianak'],
+    slug: 'mesin-pengering-maytag-mdg28', legacySlugs: ['jual-dryer-maytag-pontianak', 'dryer-maytag-gas-pontianak', 'mesin-pengering-maytag-pintu-kaca'],
     name: 'Mesin Pengering Maytag Commercial Gas 10,5 Kg MDG28', category: 'Mesin Laundry', categorySlug: 'mesin-laundry',
     price: 15500000, priceSource: 'catalog-snapshot', image: '/images/dryer-speedqueen.webp', imageAlt: 'Mesin pengering Maytag MDG28 gas komersial Pontianak',
     description: 'Distributor mesin pengering Maytag MDG28 gas komersial kapasitas 10,5 kg di Pontianak Kalbar. Heavy-duty commercial USA, drum baja galvanis luas, sistem TurboVent ekstra cepat mengeringkan pakaian, dan aman untuk daya ruko PLN 1.300 VA.',

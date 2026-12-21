@@ -1220,9 +1220,9 @@ Kunjungi workshop kami untuk menguji coba unit mesin secara langsung:
   {
     id: 'seed-setrika-uap-boiler-vs-listrik-laundry',
     slug: 'kelebihan-setrika-uap-boiler-vs-setrika-listrik-laundry-pontianak',
-    title: 'Setrika Uap Boiler vs Setrika Listrik untuk Laundry Kiloan: Perbandingan Efisiensi, Kecepatan & Biaya Operasional',
+    title: 'Setrika Uap Boiler vs Setrika Listrik Laundry: Mana Lebih Hemat? (Perbandingan Biaya)',
     type: 'article',
-    excerpt: 'Kupas tuntas mengapa 95% pengusaha laundry kiloan di Pontianak beralih ke setrika uap boiler konveksi. Cek perbandingan kecepatan 3x lipat, perlindungan anti-gosong/kilap pada sablon, dan hemat listrik PLN hingga 80%.',
+    excerpt: 'Perbandingan biaya listrik vs gas, kecepatan finishing 3x lipat, dan keamanan anti-gosong antara setrika uap boiler 15L dan setrika listrik untuk usaha laundry kiloan. Cek harga unit ready stock se-Kalimantan.',
     coverImage: '/images/steamer-boiler.webp',
     coverAlt: 'Setrika uap boiler konveksi 15 liter dan meja vakum laundry di Pontianak',
     contentMarkdown: `## Mengapa Setrika Uap Boiler Menjadi Standar Wajib Usaha Laundry Kiloan?

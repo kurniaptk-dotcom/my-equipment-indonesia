@@ -30,14 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const imageAlt = product.image ? product.imageAlt : seo.socialImageAlt;
   const brand = detectProductBrand(product.name);
   const isBranded = brand !== 'My Equipment Indonesia';
+  const isBoiler15L = product.slug === 'setrika-uap-boiler-15-liter';
   const isBoiler = product.slug.includes('boiler') || product.name.toLowerCase().includes('setrika uap');
   const priceTag = product.price !== null ? ` (${money(product.price)})` : '';
-  const pageTitle = isBoiler
+  const pageTitle = isBoiler15L
+    ? 'Harga Setrika Uap Boiler 15 Liter Laundry (Ready Stock & Garansi) | My Equipment'
+    : isBoiler
     ? `Harga ${product.name}${priceTag} | Jual Terdekat Kalbar`
     : isBranded
     ? `Jual ${product.name}${priceTag} | Distributor Kalbar`
     : `${product.name}${priceTag} | My Equipment Indonesia`;
-  const pageDesc = isBoiler
+  const pageDesc = isBoiler15L
+    ? 'Cek daftar harga setrika uap boiler 15 liter untuk usaha laundry kiloan. Pemanasan cepat, hemat gas, garansi resmi & siap kirim se-Kalimantan. Konsultasi WA sekarang!'
+    : isBoiler
     ? `Harga ${product.name}${priceTag} ready stock di Pontianak & Kalbar. Tabung baja tebal anti-gosong, tanpa listrik PLN, garansi teknisi lokal. Konsultasi gratis.`
     : isBranded
     ? `Jual ${product.name}${priceTag} resmi di Pontianak & Kalimantan. Garansi distributor, sparepart ready stock, pengiriman peti kayu & dukungan teknisi lokal.`
@@ -147,7 +152,7 @@ export default async function ProductDetail({ params }: Props) {
         ],
         offers: {
           '@type': 'Offer',
-          url: `${siteUrl}/produk/${product.slug}`,
+          url: `${siteUrl}/produk/${product.slug}/`,
           priceCurrency: 'IDR',
           price: product.price ?? 0,
           validFrom: '2026-01-01',
