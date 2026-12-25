@@ -113,6 +113,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         'cara-menghitung-hpp-dan-tarif-laundry-kiloan-express-kalimantan-2026',
         'peluang-modal-usaha-laundry-ketapang-sintang-dan-singkawang-kalbar',
         'panduan-memilih-dryer-konversi-gas-diamante-vs-beko-vs-maytag-laundry',
+        'panduan-layout-ruko-laundry-kiloan-3x6-4x8-dan-4x12-meter',
+        'perbandingan-mesin-cuci-top-load-vs-front-load-usaha-laundry',
+        'cara-menghilangkan-noda-getah-sawit-oli-dan-lumpur-seragam-tambang',
+        'panduan-bisnis-laundry-express-3-jam-dan-6-jam-margin-tinggi',
+        'cara-merawat-setrika-uap-boiler-gas-agar-awet-dan-anti-bocor',
+        'panduan-memilih-meja-setrika-vakum-vs-meja-setrika-biasa-laundry',
+        'sop-pencucian-bedcover-selimut-dan-sprei-hotel-anti-kempis',
+        'strategi-marketing-lokal-google-maps-dan-whatsapp-outlet-laundry',
+        'checklist-persiapan-grand-opening-outlet-laundry-dari-nol-hingga-buka',
+        'peluang-usaha-laundry-di-sanggau-sekadau-dan-melawi-kalbar',
+        'peluang-usaha-laundry-di-mempawah-sambas-dan-bengkayang-kalbar',
+        'peluang-usaha-laundry-di-palangka-raya-dan-pangkalan-bun-kalteng',
+        'panduan-keamanan-tabung-gas-lpg-dan-ventilasi-ruang-laundry',
+        'cara-rekrut-training-dan-sistem-gaji-karyawan-laundry-anti-boncos',
+        'panduan-pemilihan-parfum-laundry-tahan-lama-dan-teknik-packing-rapi',
+        'cara-upgrade-outlet-laundry-rumahan-menjadi-laundry-komersial-dual-line',
       ].includes(article.slug);
 
       return {

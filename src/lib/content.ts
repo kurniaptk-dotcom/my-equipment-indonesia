@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { categories as seedCategories, packages as seedPackages, portfolio as seedPortfolio, products as seedProducts } from '@/data/catalog';
 import { initialFaqs } from '@/data/faq-seed';
+import { batch60Articles } from '@/data/articles-batch-60';
 import { databaseConfigured, query } from '@/lib/db';
 
 export type CmsCategory = { slug: string; title: string; icon: string; desc: string; sortOrder: number; published: boolean };
@@ -1907,7 +1908,8 @@ Berikut adalah SOP rahasia yang diajarkan oleh tim konsultan **My Equipment Indo
     published: true,
     publishedAt: "2026-12-21T02:30:00Z",
     updatedAt: "2026-12-21T02:30:00Z",
-  }
+  },
+  ...batch60Articles,
 ];
 
 export async function getArticles(includeUnpublished = false): Promise<CmsArticle[]> {
