@@ -365,7 +365,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
           <div className="cov-trust-row" role="list" aria-label="Keunggulan Layanan Distribusi">
             <div className="cov-trust-chip" role="listitem">
               <span className="cov-trust-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="1" y="3" width="15" height="13" rx="2" />
                   <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
                   <circle cx="5.5" cy="18.5" r="2.5" />
@@ -377,7 +377,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
 
             <div className="cov-trust-chip" role="listitem">
               <span className="cov-trust-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
                 </svg>
               </span>
@@ -386,7 +386,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
 
             <div className="cov-trust-chip" role="listitem">
               <span className="cov-trust-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                 </svg>
               </span>
@@ -399,7 +399,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
             <div className="cov-active-card-top">
               <div className="cov-active-title-group">
                 <span className="cov-active-pin-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="#0284c7" stroke="#0284c7" strokeWidth="1">
+                  <svg viewBox="0 0 24 24" fill="#0968e8" stroke="#0968e8" strokeWidth="1">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
                     <circle cx="12" cy="9" r="2.5" fill="#ffffff" />
                   </svg>
@@ -470,7 +470,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
           {/* Top-Right Floating Hint */}
           <div className="cov-floating-hint">
             <span className="cov-hint-hand" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
                 <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
                 <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
                 <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
@@ -548,8 +548,8 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
                       <circle cx={city.x} cy={city.y} r={12} className="hub-live-sonar-inner" />
                       
                       {/* Center Target Marker */}
-                      <circle cx={city.x} cy={city.y} r={7.5} fill="#ffffff" stroke="#0284c7" strokeWidth="2.5" />
-                      <circle cx={city.x} cy={city.y} r={3.5} fill="#0284c7" />
+                      <circle cx={city.x} cy={city.y} r={7.5} fill="#ffffff" stroke="#0968e8" strokeWidth="2.5" />
+                      <circle cx={city.x} cy={city.y} r={3.5} fill="#0968e8" />
                     </g>
                   );
                 }
@@ -575,7 +575,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
                       cy={city.y}
                       r={isActive ? 7 : 5}
                       fill="#ffffff"
-                      stroke="#0284c7"
+                      stroke="#0968e8"
                       strokeWidth={isActive ? 2.8 : 2}
                       className="regency-dot-outer"
                     />
@@ -583,7 +583,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
                       cx={city.x}
                       cy={city.y}
                       r={isActive ? 3 : 2}
-                      fill="#0284c7"
+                      fill="#0968e8"
                       className="regency-dot-inner"
                     />
                   </g>
@@ -601,7 +601,7 @@ export function InteractiveRegionalMap({ whatsapp }: InteractiveRegionalMapProps
               aria-hidden="true"
             >
               <div className="cov-popup-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
                   <path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1" />
                 </svg>
               </div>

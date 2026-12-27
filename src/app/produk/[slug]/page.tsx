@@ -223,8 +223,24 @@ export default async function ProductDetail({ params }: Props) {
         : <span className="image-placeholder" aria-label="Foto produk belum tersedia"><b aria-hidden="true">ME</b><small>Foto produk belum tersedia</small></span>}</div></div>
       <div className="detail-copy"><span className="category-badge">{product.category}</span><h1>{product.name}</h1><p className="detail-description">{product.description}</p>
         <div className="detail-price"><small>{priceLabel}</small><b>{money(product.price)}</b></div>
-        <div className="detail-assurances"><span><b aria-hidden="true">↗</b><strong>Katalog resmi</strong><small>Transaksi di toko</small></span><span><b aria-hidden="true">✓</b><strong>Informasi terarah</strong><small>Konfirmasi ke tim</small></span><span><b aria-hidden="true">◎</b><strong>Konsultasi</strong><small>Via WhatsApp</small></span></div>
-        <div className="detail-actions"><Link className="button" data-testid="product-store-link" href={product.storeUrl} target="_blank" rel="noreferrer">Lihat produk di toko <span aria-hidden="true">↗</span></Link><Link className="button button-outline" href={waLink(message, contact.whatsapp, `PROD-${product.slug.toUpperCase().slice(0, 30)}`)} target="_blank" rel="noreferrer">Tanya via WhatsApp</Link></div>
+        <div className="detail-assurances">
+          <span>
+            <b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg></b>
+            <strong>Katalog resmi</strong>
+            <small>Transaksi di toko</small>
+          </span>
+          <span>
+            <b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></svg></b>
+            <strong>Garansi teknisi</strong>
+            <small>Workshop Kalbar</small>
+          </span>
+          <span>
+            <b aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg></b>
+            <strong>Konsultasi</strong>
+            <small>Via WhatsApp</small>
+          </span>
+        </div>
+        <div className="detail-actions"><Link className="button" data-testid="product-store-link" href={product.storeUrl} target="_blank" rel="noreferrer">Lihat produk di toko</Link><Link className="button button-outline" href={waLink(message, contact.whatsapp, `PROD-${product.slug.toUpperCase().slice(0, 30)}`)} target="_blank" rel="noreferrer">Tanya via WhatsApp</Link></div>
         <p className="detail-note">{priceNote}</p>
       </div>
     </section>
@@ -235,64 +251,64 @@ export default async function ProductDetail({ params }: Props) {
     {/* Contextual Guides & Internal Linking */}
     <section className="wrap product-guide-hub" style={{ marginTop: '2rem', marginBottom: '1.5rem' }}>
       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem 1.5rem' }}>
-        <span style={{ fontSize: '11px', fontWeight: 800, color: '#075fd4', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+        <span style={{ fontSize: '11px', fontWeight: 800, color: '#0968e8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
           Panduan &amp; Rujukan Terkait
         </span>
         <h3 style={{ fontSize: '1.1rem', fontWeight: 750, margin: '6px 0 10px', color: '#0f172a' }}>
           Informasi Bimbingan Teknis &amp; Operasional {product.name}
         </h3>
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', fontSize: '0.85rem' }}>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', fontSize: '0.86rem' }}>
           {(isDryer || isSparepart) && (
             <>
-              <Link href="/artikel/penyebab-dryer-gas-tidak-mau-panas-dan-solusi-pemantik-laundry" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Troubleshooting Dryer Gas Tidak Panas →
+              <Link href="/artikel/penyebab-dryer-gas-tidak-mau-panas-dan-solusi-pemantik-laundry" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Troubleshooting Dryer Gas Tidak Panas
               </Link>
-              <Link href="/artikel/dryer-gas-vs-dryer-listrik-usaha-laundry-hemat-biaya-kalbar" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Analisis Dryer Gas vs Listrik 150W →
+              <Link href="/artikel/dryer-gas-vs-dryer-listrik-usaha-laundry-hemat-biaya-kalbar" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Analisis Dryer Gas vs Listrik 150W
               </Link>
-              <Link href="/garansi-servis" style={{ color: '#16a34a', fontWeight: 700 }}>
-                Layanan Garansi &amp; Servis Teknisi Panggilan →
+              <Link href="/garansi-servis" style={{ color: '#15803d', fontWeight: 700 }}>
+                Layanan Garansi &amp; Servis Teknisi Panggilan
               </Link>
             </>
           )}
           {isWasher && (
             <>
-              <Link href="/artikel/komparasi-mesin-cuci-laundry-lg-vs-samsung-vs-maytag" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Komparasi Mesin Cuci LG vs Samsung vs Maytag →
+              <Link href="/artikel/komparasi-mesin-cuci-laundry-lg-vs-samsung-vs-maytag" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Komparasi Mesin Cuci LG vs Samsung vs Maytag
               </Link>
-              <Link href="/artikel/solusi-filter-air-gambut-dan-sumur-bor-laundry-kiloan-kalbar" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Solusi Filter Air Gambut &amp; Sumur Bor Kalbar →
+              <Link href="/artikel/solusi-filter-air-gambut-dan-sumur-bor-laundry-kiloan-kalbar" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Solusi Filter Air Gambut &amp; Sumur Bor Kalbar
               </Link>
-              <Link href="/paket-usaha" style={{ color: '#16a34a', fontWeight: 700 }}>
-                Lihat Paket Usaha Laundry Mandiri 0% Royalti →
+              <Link href="/paket-usaha" style={{ color: '#15803d', fontWeight: 700 }}>
+                Lihat Paket Usaha Laundry Mandiri 0% Royalti
               </Link>
             </>
           )}
           {isChemical && (
             <>
-              <Link href="/artikel/resep-dosis-chemical-laundry-kiloan-dan-cara-hilangkan-noda-membandel" style={{ color: '#075fd4', fontWeight: 700 }}>
-                SOP Dosis Chemical &amp; Formula Noda Membandel →
+              <Link href="/artikel/resep-dosis-chemical-laundry-kiloan-dan-cara-hilangkan-noda-membandel" style={{ color: '#0968e8', fontWeight: 700 }}>
+                SOP Dosis Chemical &amp; Formula Noda Membandel
               </Link>
-              <Link href="/artikel/solusi-filter-air-gambut-dan-sumur-bor-laundry-kiloan-kalbar" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Pengaruh Air Gambut Terhadap Deterjen Laundry →
+              <Link href="/artikel/solusi-filter-air-gambut-dan-sumur-bor-laundry-kiloan-kalbar" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Pengaruh Air Gambut Terhadap Deterjen Laundry
               </Link>
             </>
           )}
           {isIoT && (
             <>
-              <Link href="/artikel/panduan-buka-laundromat-koin-qris-autopilot-kalbar" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Panduan Buka Laundromat Koin &amp; QRIS Autopilot →
+              <Link href="/artikel/panduan-buka-laundromat-koin-qris-autopilot-kalbar" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Panduan Buka Laundromat Koin &amp; QRIS Autopilot
               </Link>
-              <Link href="/artikel/peluang-bisnis-laundry-koin-self-service-qris-pontianak-kalbar" style={{ color: '#075fd4', fontWeight: 700 }}>
-                Peluang Bisnis Laundry Koin Self Service Kalbar →
+              <Link href="/artikel/peluang-bisnis-laundry-koin-self-service-qris-pontianak-kalbar" style={{ color: '#0968e8', fontWeight: 700 }}>
+                Peluang Bisnis Laundry Koin Self Service Kalbar
               </Link>
             </>
           )}
-          <Link href="/estimasi-modal" style={{ color: '#475569', fontWeight: 600 }}>
-            Kalkulator Modal &amp; Simulasi BEP →
+          <Link href="/estimasi-modal" style={{ color: '#334155', fontWeight: 600 }}>
+            Kalkulator Modal &amp; Simulasi BEP
           </Link>
-          <Link href="/paket-usaha/proposal" style={{ color: '#475569', fontWeight: 600 }}>
-            Unduh Proposal Usaha Laundry PDF ↗
+          <Link href="/paket-usaha/proposal" style={{ color: '#334155', fontWeight: 600 }}>
+            Unduh Proposal Usaha Laundry PDF
           </Link>
         </div>
       </div>
@@ -329,7 +345,7 @@ export default async function ProductDetail({ params }: Props) {
       </div>
     </section>
 
-    {related.length > 0 && <section className="wrap related-products"><div className="section-title"><div><span className="eyebrow">Temukan lainnya</span><h2>Produk terkait</h2></div><Link className="text-link" href={`/produk?kategori=${product.categorySlug}`}>Lihat kategori</Link></div><div className="product-grid">{related.map((item) => <Link className="product-card" href={`/produk/${item.slug}`} key={item.slug}><div className="product-image">{item.image ? <Image src={item.image} alt={item.imageAlt} width={500} height={400} sizes="(max-width:650px) 80vw, 12vw" /> : <span aria-hidden="true">ME</span>}</div><div className="product-info"><span>{item.category}</span><h3>{item.name}</h3><b>{money(item.price)}</b></div><span className="product-go" aria-hidden="true">↗</span></Link>)}</div></section>}
+    {related.length > 0 && <section className="wrap related-products"><div className="section-title"><div><span className="eyebrow">Temukan lainnya</span><h2>Produk terkait</h2></div><Link className="text-link" href={`/produk?kategori=${product.categorySlug}`}>Lihat kategori</Link></div><div className="product-grid">{related.map((item) => <Link className="product-card" href={`/produk/${item.slug}`} key={item.slug}><div className="product-image">{item.image ? <Image src={item.image} alt={item.imageAlt} width={500} height={400} sizes="(max-width:650px) 80vw, 12vw" /> : <span aria-hidden="true">ME</span>}</div><div className="product-info"><span>{item.category}</span><h3>{item.name}</h3><b>{money(item.price)}</b></div></Link>)}</div></section>}
     <WhatsAppStickyBar href={contactHref} label={`Tanya tentang ${product.name}`} context="Konsultasi produk" />
   </main>;
 }

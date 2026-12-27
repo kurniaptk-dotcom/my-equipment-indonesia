@@ -340,7 +340,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #25d366;
+  background: #15803d;
   box-shadow: 0 0 0 2px rgba(37, 211, 102, .3);
 }
 
@@ -467,7 +467,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   width: 100%;
   min-height: 44px;
   border-radius: 12px;
-  background: #25d366;
+  background: #15803d;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -919,7 +919,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   border-radius: 14px;
   background: #fff;
   cursor: pointer;
-  transition: all 200ms;
+  transition: transform 200ms, opacity 200ms, border-color 200ms, background-color 200ms, box-shadow 200ms;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1107,7 +1107,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #25d366;
+  background: #15803d;
 }
 
 .consult-form-section {
@@ -1287,7 +1287,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   color: #475569;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 180ms;
+  transition: transform 180ms, opacity 180ms, border-color 180ms, background-color 180ms, box-shadow 180ms;
 }
 
 .promo-tab-btn:hover {
@@ -1423,7 +1423,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   gap: 4px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: #25d366;
+  background: #15803d;
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -1641,7 +1641,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .portfolio-tab-btn:hover {
@@ -1700,7 +1700,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   font-size: 0.84rem;
   color: #0f172a;
   outline: none;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .portfolio-search-input:focus {
@@ -1797,7 +1797,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   position: absolute;
   bottom: 12px;
   left: 14px;
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -1828,14 +1828,14 @@ html.reveal-enabled [data-reveal].is-revealed {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #16a34a;
+  background: #15803d;
   box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
 }
 
 .portfolio-status-text {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #16a34a;
+  color: #15803d;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1904,7 +1904,7 @@ html.reveal-enabled [data-reveal].is-revealed {
 }
 
 .spec-check {
-  color: #16a34a;
+  color: #15803d;
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -1932,7 +1932,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   border-radius: 10px;
   text-decoration: none;
   box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .portfolio-wa-cta:hover {
@@ -1998,7 +1998,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .portfolio-reset-btn:hover {
@@ -2168,7 +2168,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   color: #475569;
   text-align: left;
   cursor: pointer;
-  transition: all 180ms;
+  transition: transform 180ms, opacity 180ms, border-color 180ms, background-color 180ms, box-shadow 180ms;
 }
 
 .faq-nav-btn:hover {
@@ -3062,7 +3062,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   font-family: inherit;
 }
 
@@ -3692,7 +3692,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 8px;
-  background: #25d366;
+  background: #15803d;
   color: #ffffff;
   font-size: 13px;
   font-weight: 750;
@@ -4004,7 +4004,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   align-items: center;
   gap: 6px;
   box-shadow: 0 4px 12px rgba(13, 94, 166, 0.25);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .header .nav-header-btn:hover {
@@ -4050,7 +4050,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   padding: 1.15rem 1.4rem;
   box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
 
@@ -4235,7 +4235,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   margin-top: 0.25rem;
 }
 
@@ -4298,7 +4298,7 @@ html.reveal-enabled [data-reveal].is-revealed {
   padding: 0.65rem 1.15rem;
   border-radius: 10px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   margin-top: 0.25rem;
 }
 
@@ -4368,7 +4368,7 @@ svg.kalbar-svg {
   stroke-dasharray: 4 4;
   opacity: 0.4;
   fill: none;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
   animation: dashMove 30s linear infinite;
 }
 
@@ -4403,7 +4403,7 @@ svg.kalbar-svg {
   fill: #0284c7;
   opacity: 0.22;
   transform-origin: center;
-  animation: pulseHalo 2.5s infinite ease-out;
+  animation: none;
 }
 
 @keyframes pulseHalo {
@@ -4427,7 +4427,7 @@ svg.kalbar-svg {
   stroke: #cbd5e1;
   stroke-width: 1;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06));
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .map-pin-group:hover .pin-chip-bg,
@@ -4470,7 +4470,7 @@ svg.kalbar-svg {
   fill: #0284c7;
   stroke: #ffffff;
   stroke-width: 2;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .map-pin-group:hover .pin-core-circle,
@@ -4501,7 +4501,7 @@ svg.kalbar-svg {
   background: #ffffff;
   color: #334155;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cov-chip-btn.active,
@@ -4650,7 +4650,7 @@ svg.kalbar-svg {
   line-height: 1.45;
   border-left: 2px solid #e2e8f0;
   padding: 5px 8px 5px 10px;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   border-radius: 0 6px 6px 0;
 }
 
@@ -5274,7 +5274,7 @@ svg.kalbar-svg {
   padding: 12px 20px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   flex-shrink: 0;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
 
@@ -5504,7 +5504,7 @@ svg.kalbar-svg {
   padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .pkg-cat-chip:hover {
@@ -5554,7 +5554,7 @@ svg.kalbar-svg {
   align-items: flex-start;
   text-align: left;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .pkg-mobile-pill-btn b {
@@ -5680,7 +5680,7 @@ svg.kalbar-svg {
   padding: 6px 12px;
   border-radius: 8px;
   text-align: center;
-  transition: all 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .pkg-th-cta-btn:hover {
@@ -5767,7 +5767,7 @@ svg.kalbar-svg {
 }
 
 .pkg-check-icon {
-  color: #16a34a;
+  color: #15803d;
   font-weight: 750;
   font-size: 0.85rem;
 }
@@ -5824,7 +5824,7 @@ svg.kalbar-svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #25d366;
+  background: #15803d;
   color: #ffffff !important;
   font-weight: 750;
   font-size: 0.92rem;
@@ -5832,7 +5832,7 @@ svg.kalbar-svg {
   border-radius: 999px;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pkg-footer-wa-btn:hover {
@@ -5979,7 +5979,7 @@ svg.kalbar-svg {
   color: #0284c7;
   cursor: pointer;
   padding: 0;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-ctrl-btn:hover {
@@ -6009,7 +6009,7 @@ svg.kalbar-svg {
   border: 0;
   padding: 0;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .hero-ctrl-dot.active {
@@ -6109,7 +6109,7 @@ svg.kalbar-svg {
   color: #0f172a;
   line-height: 1.3;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cov-trust-chip:hover {
@@ -6272,7 +6272,7 @@ svg.kalbar-svg {
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 700;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 14px rgba(2, 132, 199, 0.22);
 }
 
@@ -6373,7 +6373,7 @@ svg.kalbar-svg-fullscreen {
   stroke: #0284c7;
   stroke-width: 1.8;
   stroke-linejoin: round;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Radiating Distribution Beams */
@@ -6383,8 +6383,8 @@ svg.kalbar-svg-fullscreen {
   stroke-width: 1.2;
   stroke-dasharray: 4 12;
   opacity: 0.45;
-  animation: beamRadiate 3.2s linear infinite;
-  transition: all 0.25s ease;
+  animation: none;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .map-radiating-arcs path.radiating-arc.active-beam {
@@ -6419,13 +6419,13 @@ svg.kalbar-svg-fullscreen {
   fill: none;
   stroke: #0284c7;
   opacity: 0.3;
-  animation: hubLiveSonar 2.4s ease-out infinite;
+  animation: none;
 }
 
 .hub-live-sonar-inner {
   fill: #0284c7;
   opacity: 0.15;
-  animation: hubLiveSonar 2.4s ease-out infinite 0.6s;
+  animation: none;
 }
 
 @keyframes hubLiveSonar {
@@ -6445,14 +6445,14 @@ svg.kalbar-svg-fullscreen {
 }
 
 .regency-dot-outer {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .regency-sonar-halo {
   fill: none;
   stroke: #0284c7;
   opacity: 0.4;
-  animation: regencySonar 1.8s ease-out infinite;
+  animation: none;
 }
 
 @keyframes regencySonar {
@@ -6546,7 +6546,7 @@ svg.kalbar-svg-fullscreen {
   color: #334155;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cov-mini-pill.active {
@@ -6672,7 +6672,7 @@ svg.kalbar-svg-fullscreen {
   border: 0;
   background: transparent;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .roi-type-tab.active {
@@ -6803,7 +6803,7 @@ svg.kalbar-svg-fullscreen {
   background: #f8fafc;
   color: #475569;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .roi-preset-btn:hover,
@@ -6840,7 +6840,7 @@ svg.kalbar-svg-fullscreen {
   background: transparent;
   color: #64748b;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .roi-day-btn.active {
@@ -7053,14 +7053,14 @@ svg.kalbar-svg-fullscreen {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #25d366;
+  background: #15803d;
   color: #ffffff;
   font-size: 0.84rem;
   font-weight: 800;
   padding: 9px 16px;
   border-radius: 10px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .roi-pkg-cta:hover {
@@ -7089,7 +7089,7 @@ svg.kalbar-svg-fullscreen {
   padding: 8px 13px;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   font-family: inherit;
 }
 
@@ -7398,7 +7398,7 @@ svg.kalbar-svg-fullscreen {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #16a34a;
+  background: #15803d;
   position: relative;
   display: inline-block;
 }
@@ -7412,7 +7412,7 @@ svg.kalbar-svg-fullscreen {
   height: 15px;
   border-radius: 50%;
   border: 2px solid #22c55e;
-  animation: heroPulse 1.8s infinite ease-out;
+  animation: none;
 }
 
 @keyframes heroPulse {
@@ -7444,7 +7444,7 @@ svg.kalbar-svg-fullscreen {
   border: 1.5px solid #e2e8f0;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: left;
 }
 
@@ -7472,7 +7472,7 @@ svg.kalbar-svg-fullscreen {
   background: #f0f9ff;
   color: #0284c7;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .switcher-tab-btn.is-active .tab-icon {
@@ -7519,7 +7519,7 @@ svg.kalbar-svg-fullscreen {
   border: 1px solid #e2e8f0;
   box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.02);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 @media (max-width: 900px) {
@@ -7624,7 +7624,7 @@ svg.kalbar-svg-fullscreen {
 }
 
 .point-check {
-  color: #16a34a;
+  color: #15803d;
   font-weight: 800;
 }
 
@@ -7658,7 +7658,7 @@ svg.kalbar-svg-fullscreen {
 }
 
 .showcase-wa-btn {
-  background: #16a34a !important;
+  background: #15803d !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35) !important;
@@ -7784,7 +7784,7 @@ svg.kalbar-svg-fullscreen {
   border-radius: 12px;
   text-decoration: none;
   box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .lead-magnet-btn-primary:hover {
@@ -7806,7 +7806,7 @@ svg.kalbar-svg-fullscreen {
   padding: 12px 20px;
   border-radius: 12px;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lead-magnet-btn-wa:hover {
@@ -7838,7 +7838,7 @@ svg.kalbar-svg-fullscreen {
 .cov-wa-bubble-ico {
   display: inline-flex;
   vertical-align: middle;
-  color: #16a34a;
+  color: #15803d;
 }
 
 @media (max-width: 768px) {

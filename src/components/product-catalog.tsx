@@ -107,7 +107,7 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
         </div>
       </div>
 
-      {/* Brand Filter Chips for Fast Browsing */}
+      {/* Brand Filter Chips — Industrial Editorial (44px tap target, #0968e8 token) */}
       <div
         style={{
           display: 'flex',
@@ -118,6 +118,7 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
           marginBottom: '8px',
           WebkitOverflowScrolling: 'touch',
         }}
+        role="group"
         aria-label="Filter cepat merek mesin"
       >
         <span style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', whiteSpace: 'nowrap' }}>
@@ -128,16 +129,17 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
           aria-pressed={!selectedBrand}
           onClick={() => selectBrand('')}
           style={{
+            minHeight: '40px',
             padding: '6px 14px',
-            borderRadius: '20px',
-            border: !selectedBrand ? '2px solid #2563eb' : '1px solid #cbd5e1',
+            borderRadius: '6px',
+            border: !selectedBrand ? '1.5px solid #0968e8' : '1px solid #cbd5e1',
             background: !selectedBrand ? '#eff6ff' : '#ffffff',
-            color: !selectedBrand ? '#1d4ed8' : '#475569',
+            color: !selectedBrand ? '#0968e8' : '#334155',
             fontWeight: !selectedBrand ? 700 : 500,
-            fontSize: '12px',
+            fontSize: '13px',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
-            transition: 'all 0.15s ease',
+            transition: 'border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease',
           }}
         >
           Semua Merek
@@ -151,16 +153,17 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
               aria-pressed={isSelected}
               onClick={() => selectBrand(item.slug)}
               style={{
+                minHeight: '40px',
                 padding: '6px 14px',
-                borderRadius: '20px',
-                border: isSelected ? '2px solid #2563eb' : '1px solid #cbd5e1',
+                borderRadius: '6px',
+                border: isSelected ? '1.5px solid #0968e8' : '1px solid #cbd5e1',
                 background: isSelected ? '#eff6ff' : '#ffffff',
-                color: isSelected ? '#1d4ed8' : '#475569',
+                color: isSelected ? '#0968e8' : '#334155',
                 fontWeight: isSelected ? 700 : 500,
-                fontSize: '12px',
+                fontSize: '13px',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease',
+                transition: 'border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease',
               }}
             >
               {item.name}
@@ -169,7 +172,7 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
         })}
       </div>
 
-      <p className="catalog-chip-hint">Geser daftar kategori untuk melihat pilihan lainnya <span aria-hidden="true">→</span></p>
+      <p className="catalog-chip-hint">Geser daftar kategori untuk melihat pilihan lainnya</p>
       <div className="catalog-chips" role="group" aria-label="Pilih kategori produk">
         <button type="button" aria-pressed={!category} className={!category ? 'active' : ''} onClick={() => selectCategory('')}>Semua produk</button>
         {categories.map((item) => <button type="button" key={item.slug} aria-pressed={category === item.slug} className={category === item.slug ? 'active' : ''} onClick={() => selectCategory(item.slug)}>{item.title}</button>)}
@@ -178,8 +181,7 @@ export function ProductCatalog({ products, categories, initialCategory = '' }: {
       {visible.length ? <div className="catalog-product-grid">{visible.map((product) => <Link className="catalog-product-card" href={`/produk/${product.slug}`} key={product.slug}>
         <div className="catalog-product-image">{product.image ? <Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 650px) 50vw, (max-width: 950px) 34vw, 25vw" /> : <span className="image-placeholder" role="img" aria-label={`Foto ${product.name} belum tersedia`}><b aria-hidden="true"><CategoryIcon slug={product.categorySlug} /></b><small>Foto produk belum tersedia</small></span>}</div>
         <div className="catalog-product-copy"><span>{product.category}</span><h3>{product.name}</h3><b>{money(product.price)}</b><small>{product.price === null ? 'Konfirmasi harga dan stok' : product.priceSource === 'catalog-snapshot' ? 'Harga indikatif · konfirmasi ke toko' : 'Harga perlu dikonfirmasi'}</small></div>
-        <span className="product-go" aria-hidden="true">↗</span>
-      </Link>)}</div> : <div className="empty-state"><span aria-hidden="true"><CategoryIcon slug="all" /></span><h3>Produk belum ditemukan</h3><p>Coba kata pencarian atau kategori lain.</p><button type="button" className="button button-outline" onClick={clearFilters}>Hapus semua filter</button></div>}
+      </Link>)}</div> : <div className="empty-state"><span aria-hidden="true"><CategoryIcon slug="all" /></span><h3>Tidak ada produk yang cocok</h3><p>{search ? `Pencarian "${search}" tidak ditemukan pada filter aktif.` : 'Kombinasi kategori dan merek yang dipilih belum memiliki produk.'}</p><button type="button" className="button button-outline" onClick={clearFilters}>Reset semua filter</button></div>}
       {visible.length > 0 && <p className="note">Harga dan stok dapat berubah. Konfirmasikan informasi terbaru di toko resmi sebelum transaksi.</p>}
       {hasFilters && visible.length > 0 && <button type="button" className="catalog-clear-filters" onClick={clearFilters}>Hapus filter dan pencarian</button>}
     </div>

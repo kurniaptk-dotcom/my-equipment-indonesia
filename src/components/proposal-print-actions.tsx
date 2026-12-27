@@ -7,7 +7,7 @@ export function ProposalPrintActions({ whatsappHref }: { whatsappHref: string })
         type="button"
         onClick={() => window.print()}
         style={{
-          backgroundColor: '#0284c7',
+          backgroundColor: '#0968e8',
           color: '#ffffff',
           border: 'none',
           padding: '0.65rem 1.25rem',
@@ -34,7 +34,7 @@ export function ProposalPrintActions({ whatsappHref }: { whatsappHref: string })
         target="_blank"
         rel="noreferrer"
         style={{
-          backgroundColor: '#16a34a',
+          backgroundColor: '#15803d',
           color: '#ffffff',
           textDecoration: 'none',
           padding: '0.65rem 1.25rem',

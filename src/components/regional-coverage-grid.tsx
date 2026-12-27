@@ -26,7 +26,7 @@ export function RegionalCoverageGrid({ whatsapp = '6289504444471' }: RegionalCov
             textTransform: 'uppercase',
             fontWeight: 700,
             fontSize: '0.825rem',
-            color: '#0284c7',
+            color: '#0968e8',
             marginBottom: '0.5rem',
           }}
         >
@@ -85,7 +85,7 @@ export function RegionalCoverageGrid({ whatsapp = '6289504444471' }: RegionalCov
                   >
                     {city.districtType} {city.name}
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.75rem', color: '#15803d', fontWeight: 700 }}>
                     Mulai {city.startingPrice}
                   </span>
                 </div>
@@ -110,7 +110,7 @@ export function RegionalCoverageGrid({ whatsapp = '6289504444471' }: RegionalCov
                     alignItems: 'center',
                     gap: '6px',
                     fontSize: '0.775rem',
-                    color: '#0284c7',
+                    color: '#0968e8',
                     fontWeight: 600,
                     marginBottom: '12px',
                     padding: '6px 8px',
@@ -160,7 +160,7 @@ export function RegionalCoverageGrid({ whatsapp = '6289504444471' }: RegionalCov
                     justifyContent: 'center',
                     padding: '0.55rem 0.75rem',
                     borderRadius: '8px',
-                    background: '#16a34a',
+                    background: '#15803d',
                     color: '#ffffff',
                     fontSize: '0.8rem',
                     fontWeight: 700,

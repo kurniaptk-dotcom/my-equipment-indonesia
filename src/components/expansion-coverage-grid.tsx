@@ -26,7 +26,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
             textTransform: 'uppercase',
             fontWeight: 700,
             fontSize: '0.825rem',
-            color: '#0284c7',
+            color: '#0968e8',
             marginBottom: '0.5rem',
           }}
         >
@@ -87,7 +87,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
                   >
                     {city.province}
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: '#0284c7', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.75rem', color: '#0968e8', fontWeight: 700 }}>
                     {city.startingPrice}
                   </span>
                 </div>
@@ -163,7 +163,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
                     justifyContent: 'center',
                     padding: '0.55rem 0.75rem',
                     borderRadius: '8px',
-                    background: '#16a34a',
+                    background: '#15803d',
                     color: '#ffffff',
                     fontSize: '0.8rem',
                     fontWeight: 700,
@@ -183,7 +183,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
       {/* B2B Regional Pillar Article Callout Links */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+          background: '#0f172a',
           borderRadius: '16px',
           padding: '1.75rem 2rem',
           color: '#ffffff',
@@ -200,7 +200,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
                 fontWeight: 700,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: '#38bdf8',
+                color: '#93c5fd',
               }}
             >
               RISET &amp; ANALISIS BISNIS REGIONAL
@@ -248,7 +248,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
               transition: 'background 0.2s ease',
             }}
           >
-            <div style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 700, marginBottom: '4px' }}>
+            <div style={{ fontSize: '0.75rem', color: '#93c5fd', fontWeight: 700, marginBottom: '4px' }}>
               SEKTOR INFRASTRUKTUR &amp; MESS
             </div>
             <div style={{ fontSize: '0.925rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.4 }}>
@@ -269,7 +269,7 @@ export function ExpansionCoverageGrid({ whatsapp = '6289504444471' }: ExpansionC
               transition: 'background 0.2s ease',
             }}
           >
-            <div style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 700, marginBottom: '4px' }}>
+            <div style={{ fontSize: '0.75rem', color: '#93c5fd', fontWeight: 700, marginBottom: '4px' }}>
               DISTRIBUTOR RESMI MANDIRI
             </div>
             <div style={{ fontSize: '0.925rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.4 }}>

@@ -365,7 +365,7 @@ export function PortfolioCatalog({ portfolio, whatsapp }: PortfolioCatalogProps)
                   {/* Installed Equipment Specs */}
                   <div className="portfolio-specs-box">
                     <div className="portfolio-specs-title">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
                         <rect x="4" y="2" width="16" height="20" rx="3" />
                         <circle cx="12" cy="14" r="4" />
                       </svg>

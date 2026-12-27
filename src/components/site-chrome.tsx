@@ -24,14 +24,14 @@ function Logo() {
 export function SiteHeader({ contact }: { contact: ContactSettings }) {
   return <header className="header"><div className="nav wrap"><Logo />
     <SiteNavigation whatsapp={contact.whatsapp} />
-    <div className="nav-actions"><Link className="button button-small nav-header-btn" href="/kontak">Hubungi Kami <span aria-hidden="true">→</span></Link></div>
+    <div className="nav-actions"><Link className="button button-small nav-header-btn" href="/kontak">Hubungi Kami</Link></div>
   </div></header>;
 }
 
 export function SiteFooter({ contact }: { contact: ContactSettings }) {
   return <footer id="footer">
     <div className="wrap footer-grid">
-      <div><Logo /><p>Solusi perlengkapan dan paket usaha laundry untuk memulai dan mengembangkan bisnis Anda.</p><Link className="footer-store" href={storeUrl} target="_blank" rel="noreferrer">Katalog dan transaksi di toko resmi ↗</Link></div>
+      <div><Logo /><p>Solusi perlengkapan dan paket usaha laundry untuk memulai dan mengembangkan bisnis Anda.</p><Link className="footer-store" href={storeUrl} target="_blank" rel="noreferrer">Katalog dan transaksi di toko resmi</Link></div>
       <div><b>Jelajahi</b><Link href="/paket-usaha">Paket Usaha</Link><Link href="/produk">Katalog Produk</Link><Link href="/inspirasi">Inspirasi Laundry</Link><Link href="/artikel">Artikel & Kegiatan</Link><Link href="/promo">Promo</Link></div>
       <div><b>Layanan</b><Link href="/konsultasi">Konsultasi</Link><Link href="/estimasi-modal">Estimasi Perlengkapan</Link><Link href="/faq">FAQ</Link><Link href="/garansi-servis">Garansi & Servis</Link></div>
       <div>

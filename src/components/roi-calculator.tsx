@@ -371,7 +371,7 @@ Mohon informasi rincian kelengkapan mesin, spesifikasi listrik/gas, dan konsulta
                   width: '22px',
                   height: '22px',
                   borderRadius: '50%',
-                  background: '#0284c7',
+                  background: '#0968e8',
                   color: '#ffffff',
                 }}
                 aria-hidden="true"
@@ -422,7 +422,7 @@ Mohon informasi rincian kelengkapan mesin, spesifikasi listrik/gas, dan konsulta
           <div className="roi-bep-card">
             <div className="roi-bep-left">
               <span className="roi-bep-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>

@@ -111,14 +111,14 @@ export function FranchiseVsMandiriComparison({
             textTransform: 'uppercase',
             fontWeight: 700,
             fontSize: '0.825rem',
-            color: '#0284c7',
+            color: '#0968e8',
             marginBottom: '0.5rem',
           }}
         >
           KEPUTUSAN INVESTASI CERDAS
         </span>
         <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 800, color: '#0f172a', margin: '0 0 0.75rem 0' }}>
-          Kenapa Pengusaha di Kalbar Memilih <span style={{ color: '#0284c7' }}>Paket Mandiri</span> Dibanding Franchise?
+          Kenapa Pengusaha di Kalbar Memilih <span style={{ color: '#0968e8' }}>Paket Mandiri</span> Dibanding Franchise?
         </h2>
         <p style={{ maxWidth: '780px', margin: '0 auto', color: '#475569', fontSize: '1rem', lineHeight: 1.6 }}>
           Membuka usaha laundry kiloan tidak harus membayar puluhan juta hanya untuk menyewa nama merek orang lain.
@@ -162,7 +162,7 @@ export function FranchiseVsMandiriComparison({
                 </th>
                 <th style={{ padding: '1.25rem 1.5rem', fontWeight: 800, color: '#0369a1', width: '36%', background: '#f0fdf4' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width="20" height="20" aria-hidden="true">
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                       <polyline points="22 4 12 14.01 9 11.01" />
                     </svg>
@@ -227,7 +227,7 @@ export function FranchiseVsMandiriComparison({
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', marginBottom: '4px' }}>
-                      <span style={{ color: '#16a34a', marginTop: '2px', flexShrink: 0 }} aria-hidden="true">
+                      <span style={{ color: '#15803d', marginTop: '2px', flexShrink: 0 }} aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width="17" height="17">
                           <polyline points="20 6 9 17 4 12" />
                         </svg>
@@ -247,7 +247,7 @@ export function FranchiseVsMandiriComparison({
         {/* Footer Guarantee Bar */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+            background: '#0f172a',
             padding: '1.5rem 1.75rem',
             display: 'flex',
             flexWrap: 'wrap',
@@ -319,7 +319,7 @@ export function FranchiseVsMandiriComparison({
                 gap: '8px',
                 padding: '0.65rem 1.25rem',
                 borderRadius: '8px',
-                background: '#16a34a',
+                background: '#15803d',
                 color: '#ffffff',
                 fontWeight: 700,
                 fontSize: '0.875rem',
