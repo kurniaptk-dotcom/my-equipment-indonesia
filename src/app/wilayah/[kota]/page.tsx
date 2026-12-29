@@ -31,8 +31,10 @@ const CITY_ALIASES: Record<string, string> = {
 export async function generateStaticParams() {
   const base = KALBAR_CITIES.map((c) => ({ kota: c.slug }));
   const expansion = EXPANSION_CITIES.map((c) => ({ kota: c.slug }));
-  const aliases = Object.keys(CITY_ALIASES).map((alias) => ({ kota: alias }));
-  return [...base, ...expansion, ...aliases];
+  // Alias slugs (/wilayah/putussibau, /wilayah/ngabang, /wilayah/kota-bontang, etc.)
+  // are handled via 301 Permanent Redirects in .htaccess so static export emits
+  // only the 25 canonical city pages (under Google's 30-location Quality Gate).
+  return [...base, ...expansion];
 }
 
 export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {
@@ -218,6 +220,27 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
           `Distributor Mesin Laundry ${city.name}`,
           `Paket Usaha Laundry ${cityNameDisplay}`,
           `Paket Usaha Laundry Kiloan ${city.name}`,
+          ...(city.slug === 'landak'
+            ? [
+                'Paket Usaha Laundry Landak',
+                'Paket Usaha Laundry Kabupaten Landak',
+                'Paket Usaha Laundry Ngabang',
+                'Jual Mesin Laundry Landak',
+                'Jual Mesin Laundry Ngabang',
+                'Distributor Mesin Laundry Kabupaten Landak',
+                'Toko Perlengkapan Laundry Ngabang Landak',
+              ]
+            : []),
+          ...(city.slug === 'kapuas-hulu'
+            ? [
+                'Paket Usaha Laundry Kapuas Hulu',
+                'Paket Usaha Laundry Putussibau',
+                'Jual Mesin Laundry Putussibau',
+                'Jual Mesin Laundry Kapuas Hulu',
+                'Distributor Mesin Laundry Putussibau Kapuas Hulu',
+                'Toko Mesin Laundry Putussibau',
+              ]
+            : []),
           ...(city.slug === 'balikpapan'
             ? [
                 'Jual Mesin Laundry di Balik Papan',
@@ -510,24 +533,21 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
         <div className="city-hero-actions">
           <a className="button" href={waHref} target="_blank" rel="noreferrer">
             <span>Konsultasi Paket Wilayah {city.name}</span>
-            <span aria-hidden="true">→</span>
           </a>
           <Link className="button button-outline" href="/paket-usaha">
             <span>Katalog Paket Usaha (16-70 Jt)</span>
-            <span aria-hidden="true">›</span>
           </Link>
         </div>
       </section>
 
-      {/* Direct Entity Answer Section (Optimized for Google AI Overview & Bing Copilot) */}
+      {/* Direct Entity Answer Section (Industrial Editorial Matte — Optimized for AI Overview & GEO) */}
       <section className="wrap aio-direct-answer-section" style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }}>
         <div
           style={{
-            background: 'linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%)',
-            border: '2px solid #86efac',
-            borderRadius: '16px',
+            background: '#f8fafc',
+            border: '1.5px solid #cbd5e1',
+            borderRadius: '14px',
             padding: '1.75rem 2rem',
-            boxShadow: '0 4px 16px rgba(22, 163, 74, 0.08)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '0.85rem' }}>
@@ -539,7 +559,7 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
                 width: '32px',
                 height: '32px',
                 borderRadius: '8px',
-                background: '#16a34a',
+                background: '#15803d',
                 color: '#ffffff',
               }}
               aria-hidden="true"
@@ -548,7 +568,7 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </span>
-            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#166534', margin: 0 }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               Ringkasan Resmi: Tempat Jual Mesin Laundry &amp; Paket Usaha {cityNameDisplay}
             </h2>
           </div>
@@ -563,24 +583,24 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
               gap: '12px',
               paddingTop: '1rem',
-              borderTop: '1px solid #dcfce7',
+              borderTop: '1px solid #e2e8f0',
             }}
           >
             <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Investasi Awal</span>
-              <p style={{ margin: '4px 0 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>{city.startingPrice} Siap Buka</p>
+              <p style={{ margin: '4px 0 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', fontVariantNumeric: 'tabular-nums' }}>{city.startingPrice} Siap Buka</p>
             </div>
             <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Biaya Royalti / Franchise</span>
-              <p style={{ margin: '4px 0 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#16a34a' }}>0% (Bebas Royalti Selamanya)</p>
+              <p style={{ margin: '4px 0 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#15803d' }}>0% (Bebas Royalti Selamanya)</p>
             </div>
             <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Kecamatan Dilayani</span>
-              <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 600, color: '#334155', lineHeight: 1.35 }}>{city.keyDistricts.slice(0, 4).join(', ')} & sekitarnya</p>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 600, color: '#334155', lineHeight: 1.35 }}>{city.keyDistricts.slice(0, 4).join(', ')} &amp; sekitarnya</p>
             </div>
             <div style={{ background: '#ffffff', padding: '12px 14px', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Dukungan Instalasi</span>
-              <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 700, color: '#0284c7' }}>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.88rem', fontWeight: 700, color: '#0968e8' }}>
                 {isExpansion ? 'Kargo Kayu & Video Call Teknisi' : 'Teknisi Resmi On-Site'}
               </p>
             </div>
@@ -588,11 +608,11 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
         </div>
       </section>
 
-      {/* Structured Price & Tier Breakdown Section (Direct Answer for Google AI Overview & GEO) */}
+      {/* Structured Price & Tier Breakdown Section */}
       <section className="wrap aio-pricing-table-section" style={{ marginTop: '1.5rem', marginBottom: '2rem' }}>
-        <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.75rem 2rem', boxShadow: '0 2px 12px rgba(15, 23, 42, 0.04)' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.75rem 2rem' }}>
           <div style={{ marginBottom: '1.25rem' }}>
-            <span style={{ color: '#0284c7', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+            <span style={{ color: '#0968e8', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               ESTIMASI MODAL &amp; RINCIAN HARGA {cityNameDisplay.toUpperCase()}
             </span>
             <h2 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '0.35rem 0 0.5rem 0' }}>
@@ -605,14 +625,14 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
             {/* Tier 1 */}
-            <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
-              <span style={{ display: 'inline-block', background: '#e0f2fe', color: '#0369a1', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
+              <span style={{ display: 'inline-block', background: '#eff6ff', color: '#0968e8', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
                 SKALA RINTISAN / PEMULA
               </span>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
                 Paket Laundry Kiloan Ekonomis
               </h3>
-              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a', margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#15803d', margin: '0 0 12px 0', fontVariantNumeric: 'tabular-nums' }}>
                 Rp 16.500.000 <span style={{ fontSize: '0.8rem', fontWeight: 500, color: '#64748b' }}>(Siap Buka)</span>
               </p>
               <ul style={{ paddingLeft: '1.1rem', margin: 0, color: '#334155', fontSize: '0.88rem', lineHeight: 1.6 }}>
@@ -625,14 +645,14 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             </div>
 
             {/* Tier 2 */}
-            <div style={{ background: '#f0fdf4', border: '2px solid #86efac', borderRadius: '12px', padding: '1.25rem', position: 'relative' }}>
-              <span style={{ display: 'inline-block', background: '#16a34a', color: '#ffffff', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
+            <div style={{ background: '#ffffff', border: '2px solid #0968e8', borderRadius: '12px', padding: '1.25rem', position: 'relative' }}>
+              <span style={{ display: 'inline-block', background: '#0968e8', color: '#ffffff', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
                 PALING POPULER RUKO
               </span>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
                 Paket Komersial Dual-Line Siap Ramai
               </h3>
-              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a', margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#15803d', margin: '0 0 12px 0', fontVariantNumeric: 'tabular-nums' }}>
                 Rp 26.500.000 – Rp 38.500.000
               </p>
               <ul style={{ paddingLeft: '1.1rem', margin: 0, color: '#334155', fontSize: '0.88rem', lineHeight: 1.6 }}>
@@ -645,14 +665,14 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             </div>
 
             {/* Tier 3 */}
-            <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
-              <span style={{ display: 'inline-block', background: '#fef3c7', color: '#b45309', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
+            <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
+              <span style={{ display: 'inline-block', background: '#fff7ed', color: '#c2410c', fontSize: '0.75rem', fontWeight: 700, padding: '4px 8px', borderRadius: '6px', marginBottom: '8px' }}>
                 AUTOPILOT / SELF-SERVICE
               </span>
               <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
                 Paket Laundromat Koin Modern (Stack)
               </h3>
-              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#16a34a', margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '1.25rem', fontWeight: 800, color: '#15803d', margin: '0 0 12px 0', fontVariantNumeric: 'tabular-nums' }}>
                 Mulai Rp 65.000.000+
               </p>
               <ul style={{ paddingLeft: '1.1rem', margin: 0, color: '#334155', fontSize: '0.88rem', lineHeight: 1.6 }}>
@@ -667,12 +687,49 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
         </div>
       </section>
 
+      {/* Unique City Strengths & District Coverage Differentiation Block (Anti-Doorway / High Uniqueness) */}
+      <section className="wrap" style={{ marginTop: '1.5rem', marginBottom: '1.5rem' }} aria-label={`Keunggulan & cakupan kecamatan ${city.name}`}>
+        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.5rem 2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+          <div>
+            <span style={{ color: '#0968e8', fontWeight: 700, fontSize: '0.78rem', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              KEUNGGULAN LAYANAN {cityNameDisplay.toUpperCase()}
+            </span>
+            <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: '0.35rem 0 0.75rem 0' }}>
+              Mengapa Pengusaha Laundry di {cityNameDisplay} Memilih My Equipment?
+            </h2>
+            <ul style={{ paddingLeft: '1.15rem', margin: 0, color: '#334155', fontSize: '0.9rem', lineHeight: 1.65 }}>
+              {city.keyStrengths.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <span style={{ color: '#0968e8', fontWeight: 700, fontSize: '0.78rem', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              CAKUPAN PENGIRIMAN &amp; INSTALASI
+            </span>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0.35rem 0 0.65rem 0' }}>
+              Daftar Kecamatan Dilayani di {city.districtType} {city.name}
+            </h3>
+            <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55, margin: '0 0 0.75rem 0' }}>
+              Paket paling banyak dipilih di wilayah ini: <strong>{city.popularPackage}</strong>. Pengiriman menjangkau seluruh kecamatan berikut:
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {city.keyDistricts.map((dist) => (
+                <span key={dist} style={{ padding: '4px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #e2e8f0', color: '#1e293b', fontSize: '0.8rem', fontWeight: 600 }}>
+                  {dist}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Key Info Cards for Local City */}
       <section className="wrap city-spec-section" aria-label={`Spesifikasi layanan untuk ${city.name}`}>
         <div className="city-spec-grid">
           <div className="city-spec-card">
             <span className="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
                 <rect x="1" y="3" width="15" height="13" rx="2" />
                 <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
                 <circle cx="5.5" cy="18.5" r="2.5" />
@@ -685,17 +742,17 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
 
           <div className="city-spec-card">
             <span className="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
                 <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
               </svg>
             </span>
-            <h3>Karakteristik & Filter Air</h3>
+            <h3>Karakteristik &amp; Filter Air</h3>
             <p>{city.waterCharacteristics}</p>
           </div>
 
           <div className="city-spec-card">
             <span className="spec-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
                 <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
                 <polyline points="16 7 22 7 22 13" />
               </svg>
@@ -706,10 +763,10 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
         </div>
 
         {/* Local Guarantee & Contextual Guides */}
-        <div style={{ marginTop: '1.5rem', padding: '1.25rem 1.5rem', background: '#f0fdf4', border: '1.5px solid #bbf7d0', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+        <div style={{ marginTop: '1.5rem', padding: '1.25rem 1.5rem', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h4 style={{ margin: '0 0 0.35rem 0', color: '#166534', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
@@ -765,7 +822,7 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
           <Link
             href="/paket-usaha/proposal"
             style={{
-              backgroundColor: '#16a34a',
+              backgroundColor: '#15803d',
               color: '#ffffff',
               padding: '0.65rem 1.2rem',
               borderRadius: '8px',
@@ -773,10 +830,9 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
               fontSize: '0.85rem',
               textDecoration: 'none',
               whiteSpace: 'nowrap',
-              boxShadow: '0 2px 8px rgba(22, 163, 74, 0.25)',
             }}
           >
-            Proposal Resmi (PDF) ↗
+            Proposal Resmi (PDF)
           </Link>
         </div>
       </section>
@@ -802,7 +858,7 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
               <ul>
                 {pack.points.map((pt) => (
                   <li key={pt}>
-                    <span aria-hidden="true">✓</span>
+                    <span aria-hidden="true">&#10003;</span>
                     {pt}
                   </li>
                 ))}
@@ -823,14 +879,14 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Pilih Paket Ini di {city.name} <span aria-hidden="true">↗</span>
+                Pilih Paket Ini di {city.name}
               </a>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Local FAQ Section (Directly Mirrors FAQ Schema for 100% Search & AI Match) */}
+      {/* Local FAQ Section */}
       <section className="wrap home-faq" aria-label={`FAQ Layanan ${city.name}`} style={{ marginTop: '2rem', marginBottom: '3.5rem' }}>
         <div className="section-title">
           <div>
@@ -857,10 +913,10 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             <div className="section-title">
               <div>
                 <span className="eyebrow">JARINGAN EKSPEDISI REGIONAL KALIMANTAN</span>
-                <h2>Distribusi Paket Usaha Laundry Kota Lain di Kaltim &amp; Kalsel</h2>
+                <h2>Distribusi Paket Usaha Laundry Kota Lain di Kalimantan</h2>
               </div>
               <p>
-                Selain {city.name}, My Equipment melayani pengiriman kargo berproteksi peti kayu solid dan pendampingan teknis ke seluruh sentra pertumbuhan ekonomi Kalimantan Timur &amp; Kalimantan Selatan:
+                Selain {city.name}, My Equipment melayani pengiriman kargo berproteksi peti kayu solid dan pendampingan teknis ke seluruh sentra pertumbuhan ekonomi di Kalimantan Timur, Selatan, Tengah, dan Utara:
               </p>
             </div>
 
@@ -874,17 +930,16 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '8px 14px',
-                    borderRadius: '20px',
-                    background: '#f0fdf4',
-                    border: '1.5px solid #86efac',
-                    color: '#166534',
+                    borderRadius: '8px',
+                    background: '#f8fafc',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     textDecoration: 'none',
-                    transition: 'all 0.15s ease',
                   }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
@@ -895,9 +950,9 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             </div>
 
             <div style={{ background: '#f8fafc', padding: '1rem 1.25rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#64748b' }}>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: '#475569' }}>
                 <strong>Pusat Gudang &amp; Workshop Resmi:</strong> Pengiriman kargo berpusat di Kubu Raya / Pontianak, Kalimantan Barat. Pelajari juga jangkauan layanan{' '}
-                <Link href="/paket-usaha#wilayah-kalbar" style={{ color: '#0284c7', textDecoration: 'underline', fontWeight: 600 }}>
+                <Link href="/paket-usaha" style={{ color: '#0968e8', textDecoration: 'underline', fontWeight: 600 }}>
                   14 Kabupaten &amp; Kota Kalimantan Barat
                 </Link>.
               </p>
@@ -925,17 +980,16 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '8px 14px',
-                    borderRadius: '20px',
+                    borderRadius: '8px',
                     background: '#f8fafc',
                     border: '1px solid #e2e8f0',
                     color: '#1e293b',
                     fontSize: '0.85rem',
                     fontWeight: 600,
                     textDecoration: 'none',
-                    transition: 'all 0.15s ease',
                   }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0968e8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="14" height="14" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
@@ -948,9 +1002,12 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             <div style={{ background: '#f0fdf4', padding: '0.9rem 1.25rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
               <p style={{ margin: 0, fontSize: '0.85rem', color: '#166534' }}>
                 <strong>Ekspedisi Regional Lintas Kalimantan:</strong> Melayani juga pengiriman kargo peti kayu ke wilayah{' '}
-                <Link href="/paket-usaha#wilayah-ekspansi" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>
-                  Balikpapan, Samarinda, IKN Nusantara, Banjarmasin, &amp; Banjarbaru
-                </Link>.
+                <Link href="/wilayah/balikpapan" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Balikpapan</Link>,{' '}
+                <Link href="/wilayah/samarinda" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Samarinda</Link>,{' '}
+                <Link href="/wilayah/bontang" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Bontang</Link>,{' '}
+                <Link href="/wilayah/banjarmasin" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Banjarmasin</Link>,{' '}
+                <Link href="/wilayah/banjarbaru" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Banjarbaru</Link>, dan{' '}
+                <Link href="/wilayah/palangka-raya" style={{ color: '#166534', textDecoration: 'underline', fontWeight: 700 }}>Palangka Raya</Link>.
               </p>
             </div>
           </>
@@ -967,7 +1024,7 @@ export default async function CityCoveragePage({ params }: CityPageProps) {
             </p>
           </div>
           <a className="button" href={waHref} target="_blank" rel="noreferrer">
-            Hubungi Konsultan via WhatsApp →
+            Hubungi Konsultan via WhatsApp
           </a>
         </div>
       </section>
